@@ -1,0 +1,46 @@
+# dependencies
+node_modules
+.pnp
+.pnp.js
+
+# next
+.next
+out
+dist
+
+# env
+.env
+.env.local
+.env.*.local
+
+# prisma
+prisma/*.db
+prisma/*.db-journal
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# os
+.DS_Store
+Thumbs.db
+
+# test / coverage
+coverage
+.vitest
+
+# local data (uploads, inbox, processed)
+data/storage/**
+data/inbox/**
+data/processed/**
+!data/storage/.gitkeep
+!data/inbox/.gitkeep
+!data/processed/.gitkeep
+!data/inbox/exemplos/
+!data/inbox/exemplos/**
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

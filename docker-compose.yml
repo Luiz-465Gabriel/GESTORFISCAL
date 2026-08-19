@@ -1,0 +1,83 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gestorfiscal
+      POSTGRES_PASSWORD: gestorfiscal
+      POSTGRES_DB: gestorfiscal
+    ports:
+      - "5432:5432"
+    volumes:
+      - gestorfiscal_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gestorfiscal -d gestorfiscal"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - gestorfiscal_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://gestorfiscal:gestorfiscal@postgres:5432/gestorfiscal
+      REDIS_URL: redis://redis:6379
+      AUTH_SECRET: ${AUTH_SECRET:-altere-esta-chave-em-producao-use-openssl-rand}
+      AUTH_URL: ${AUTH_URL:-http://localhost:3000}
+      AUTH_TRUST_HOST: "true"
+      STORAGE_DRIVER: local
+      STORAGE_ROOT: /app/data/storage
+      WATCH_FOLDER: /app/data/inbox
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    volumes:
+      - gestorfiscal_data:/app/data
+    command: >
+      sh -c "npx prisma migrate deploy && node server.js"
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://gestorfiscal:gestorfiscal@postgres:5432/gestorfiscal
+      REDIS_URL: redis://redis:6379
+      STORAGE_DRIVER: local
+      STORAGE_ROOT: /app/data/storage
+      WATCH_FOLDER: /app/data/inbox
+      NODE_ENV: production
+    volumes:
+      - gestorfiscal_data:/app/data
+    command: ["npx", "tsx", "src/workers/index.ts"]
+
+volumes:
+  gestorfiscal_pg:
+  gestorfiscal_redis:
+  gestorfiscal_data:

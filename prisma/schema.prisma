@@ -1,0 +1,487 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMINISTRADOR
+  GESTOR
+  ANALISTA
+  CONSULTA
+}
+
+enum CompanyStatus {
+  ATIVA
+  SUSPENSA
+  ENCERRADA
+}
+
+enum TaxRegime {
+  SIMPLES_NACIONAL
+  LUCRO_PRESUMIDO
+  LUCRO_REAL
+  MEI
+  OUTROS
+}
+
+enum ObligationSphere {
+  FEDERAL
+  ESTADUAL
+  MUNICIPAL
+}
+
+enum Periodicity {
+  MENSAL
+  TRIMESTRAL
+  ANUAL
+  EVENTUAL
+}
+
+enum WeekendHolidayPolicy {
+  ANTECIPAR
+  PRORROGAR
+}
+
+enum DeliveryStatus {
+  NAO_INICIADA
+  EM_ANDAMENTO
+  AGUARDANDO_REVISAO
+  PRONTA_PARA_TRANSMISSAO
+  TRANSMITIDA
+  TRANSMITIDA_EM_ATRASO
+  DISPENSADA
+  NAO_APLICAVEL
+}
+
+enum DarfStatus {
+  IDENTIFICADA
+  A_VENCER
+  VENCIDA
+  PAGA
+  CANCELADA
+  EXIGE_CONFERENCIA
+}
+
+enum DocumentKind {
+  RECIBO
+  DARF
+  COMPROVANTE_PAGAMENTO
+  OUTRO
+}
+
+enum DocumentSource {
+  UPLOAD_MANUAL
+  PASTA_MONITORADA
+  SISTEMA
+}
+
+enum ClassificationStatus {
+  PENDENTE
+  APROVADA
+  REJEITADA
+}
+
+enum AlertType {
+  PRAZO_PROXIMO
+  OBRIGACAO_VENCIDA
+  RECIBO_PROCESSADO
+  DOCUMENTO_NAO_RECONHECIDO
+  DIVERGENCIA
+  DARF_PROXIMO_VENCIMENTO
+  DARF_VENCIDO
+}
+
+enum AuditOrigin {
+  UI
+  SISTEMA
+  WORKER
+}
+
+model Office {
+  id                    String                @id @default(uuid())
+  name                  String
+  timezone              String                @default("America/Sao_Paulo")
+  locale                String                @default("pt-BR")
+  currency              String                @default("BRL")
+  watchedFolderPath     String                @default("./data/inbox")
+  minConfidence         Decimal               @default(0.8500) @db.Decimal(5, 4)
+  maxUploadBytes        Int                   @default(10485760)
+  allowedExtensions     String[]              @default(["pdf", "png", "jpg", "jpeg"])
+  retentionDays         Int                   @default(2555)
+  weekendHolidayPolicy  WeekendHolidayPolicy  @default(PRORROGAR)
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+  deletedAt             DateTime?
+
+  users                 User[]
+  companies             Company[]
+  obligations           Obligation[]
+  holidays              Holiday[]
+  competences           FiscalCompetence[]
+  deliveries            Delivery[]
+  documents             Document[]
+  darfs                 Darf[]
+  alerts                Alert[]
+  auditLogs             AuditLog[]
+
+  @@index([deletedAt])
+}
+
+model User {
+  id                 String     @id @default(uuid())
+  officeId           String
+  office             Office     @relation(fields: [officeId], references: [id])
+  name               String
+  email              String
+  passwordHash       String
+  role               UserRole
+  active             Boolean    @default(true)
+  lastLoginAt        DateTime?
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+  deletedAt          DateTime?
+
+  companies          Company[]  @relation("CompanyResponsible")
+  deliveries         Delivery[] @relation("DeliveryResponsible")
+  statusChanges      DeliveryStatusHistory[]
+  reviewedPendings   ClassificationPending[]
+  confirmedPayments  PaymentProof[]
+  alerts             Alert[]
+  auditLogs          AuditLog[]
+
+  @@unique([officeId, email])
+  @@index([officeId, role])
+  @@index([officeId, deletedAt])
+}
+
+model Company {
+  id                      String         @id @default(uuid())
+  officeId                String
+  office                  Office         @relation(fields: [officeId], references: [id])
+  legalName               String
+  tradeName               String?
+  cnpj                    String
+  stateRegistration       String?
+  municipalRegistration   String?
+  taxRegime               TaxRegime
+  internalResponsibleId   String?
+  internalResponsible     User?          @relation("CompanyResponsible", fields: [internalResponsibleId], references: [id])
+  email                   String?
+  phone                   String?
+  status                  CompanyStatus  @default(ATIVA)
+  serviceStartDate        DateTime?      @db.Date
+  serviceEndDate          DateTime?      @db.Date
+  notes                   String?
+  createdAt               DateTime       @default(now())
+  updatedAt               DateTime       @updatedAt
+  deletedAt               DateTime?
+
+  obligations             CompanyObligation[]
+  deliveries              Delivery[]
+  darfs                   Darf[]
+  classificationPendings  ClassificationPending[]
+
+  @@unique([officeId, cnpj])
+  @@index([officeId, status])
+  @@index([officeId, legalName])
+  @@index([internalResponsibleId])
+}
+
+model Obligation {
+  id                   String             @id @default(uuid())
+  officeId             String
+  office               Office             @relation(fields: [officeId], references: [id])
+  name                 String
+  acronym              String
+  sphere               ObligationSphere
+  periodicity          Periodicity
+  expectedReceiptType  String
+  active               Boolean            @default(true)
+  notes                String?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+  deletedAt            DateTime?
+
+  rules                ObligationRule[]
+  companyLinks         CompanyObligation[]
+  deliveries           Delivery[]
+  classificationPendings ClassificationPending[]
+
+  @@unique([officeId, acronym])
+  @@index([officeId, active])
+  @@index([officeId, sphere])
+}
+
+model ObligationRule {
+  id                    String                 @id @default(uuid())
+  obligationId          String
+  obligation            Obligation             @relation(fields: [obligationId], references: [id], onDelete: Cascade)
+  applicableRegimes     TaxRegime[]
+  dueDayOfMonth         Int?
+  dueMonthOffset        Int                    @default(1)
+  dueMonthOfYear        Int?
+  dueDayOfYearMonth     Int?
+  weekendHolidayPolicy  WeekendHolidayPolicy?
+  validFrom             DateTime               @db.Date
+  validTo               DateTime?              @db.Date
+  notes                 String?
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+  deletedAt             DateTime?
+
+  @@index([obligationId, validFrom])
+}
+
+model CompanyObligation {
+  id             String      @id @default(uuid())
+  companyId      String
+  company        Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  obligationId   String
+  obligation     Obligation  @relation(fields: [obligationId], references: [id], onDelete: Cascade)
+  applicable     Boolean     @default(true)
+  customDueDay   Int?
+  notes          String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  deletedAt      DateTime?
+
+  @@unique([companyId, obligationId])
+  @@index([obligationId, applicable])
+}
+
+model Holiday {
+  id        String            @id @default(uuid())
+  officeId  String
+  office    Office            @relation(fields: [officeId], references: [id])
+  date      DateTime          @db.Date
+  name      String
+  sphere    ObligationSphere  @default(FEDERAL)
+  stateCode String?
+  cityCode  String?
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+  deletedAt DateTime?
+
+  @@unique([officeId, date, name])
+  @@index([officeId, date])
+}
+
+model FiscalCompetence {
+  id        String     @id @default(uuid())
+  officeId  String
+  office    Office     @relation(fields: [officeId], references: [id])
+  year      Int
+  month     Int                   @default(0)
+  quarter   Int                   @default(0)
+  label     String
+  startDate DateTime   @db.Date
+  endDate   DateTime   @db.Date
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  deletedAt DateTime?
+
+  deliveries Delivery[]
+
+  @@unique([officeId, year, month, quarter])
+  @@index([officeId, year])
+}
+
+model Delivery {
+  id                  String          @id @default(uuid())
+  officeId            String
+  office              Office          @relation(fields: [officeId], references: [id])
+  companyId           String
+  company             Company         @relation(fields: [companyId], references: [id])
+  obligationId        String
+  obligation          Obligation      @relation(fields: [obligationId], references: [id])
+  competenceId        String
+  competence          FiscalCompetence @relation(fields: [competenceId], references: [id])
+  status              DeliveryStatus  @default(NAO_INICIADA)
+  originalDueDate     DateTime        @db.Date
+  adjustedDueDate     DateTime        @db.Date
+  transmittedAt       DateTime?
+  responsibleUserId   String?
+  responsible         User?           @relation("DeliveryResponsible", fields: [responsibleUserId], references: [id])
+  documentId          String?
+  document            Document?       @relation(fields: [documentId], references: [id])
+  notes               String?
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+  deletedAt           DateTime?
+
+  statusHistory       DeliveryStatusHistory[]
+  classificationPendings ClassificationPending[]
+
+  @@unique([companyId, obligationId, competenceId])
+  @@index([officeId, status, adjustedDueDate])
+  @@index([officeId, adjustedDueDate])
+  @@index([responsibleUserId])
+  @@index([documentId])
+}
+
+model DeliveryStatusHistory {
+  id         String          @id @default(uuid())
+  deliveryId String
+  delivery   Delivery        @relation(fields: [deliveryId], references: [id], onDelete: Cascade)
+  fromStatus DeliveryStatus?
+  toStatus   DeliveryStatus
+  userId     String?
+  user       User?           @relation(fields: [userId], references: [id])
+  reason     String?
+  createdAt  DateTime        @default(now())
+
+  @@index([deliveryId, createdAt])
+}
+
+model Document {
+  id               String         @id @default(uuid())
+  officeId         String
+  office           Office         @relation(fields: [officeId], references: [id])
+  storageKey       String
+  originalFilename String
+  mimeType         String
+  sizeBytes        Int
+  sha256           String
+  kind             DocumentKind   @default(OUTRO)
+  source           DocumentSource
+  processedAt      DateTime?
+  processingError  String?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  deletedAt        DateTime?
+
+  extraction       ExtractionResult?
+  pending          ClassificationPending?
+  deliveries       Delivery[]
+  darfs            Darf[]
+  paymentProofs    PaymentProof[]
+
+  @@unique([officeId, sha256])
+  @@index([officeId, kind, createdAt])
+  @@index([officeId, processedAt])
+}
+
+model ExtractionResult {
+  id            String   @id @default(uuid())
+  documentId    String   @unique
+  document      Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  extractorId   String
+  confidence    Decimal  @db.Decimal(5, 4)
+  extractedText String
+  payload       Json
+  needsReview   Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model ClassificationPending {
+  id                    String               @id @default(uuid())
+  documentId            String               @unique
+  document              Document             @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  suggestedCompanyId    String?
+  suggestedCompany      Company?             @relation(fields: [suggestedCompanyId], references: [id])
+  suggestedObligationId String?
+  suggestedObligation   Obligation?          @relation(fields: [suggestedObligationId], references: [id])
+  suggestedCompetence   String?
+  suggestedDeliveryId   String?
+  suggestedDelivery     Delivery?            @relation(fields: [suggestedDeliveryId], references: [id])
+  status                ClassificationStatus @default(PENDENTE)
+  reason                String?
+  userCorrection        Json?
+  reviewedById          String?
+  reviewedBy            User?                @relation(fields: [reviewedById], references: [id])
+  reviewedAt            DateTime?
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model Darf {
+  id                String      @id @default(uuid())
+  officeId          String
+  office            Office      @relation(fields: [officeId], references: [id])
+  companyId         String?
+  company           Company?    @relation(fields: [companyId], references: [id])
+  documentId        String?
+  document          Document?   @relation(fields: [documentId], references: [id])
+  cnpj              String?
+  revenueCode       String
+  taxDescription    String
+  apurationPeriod   String?
+  referenceNumber   String?
+  dueDate           DateTime    @db.Date
+  principalAmount   Decimal     @db.Decimal(15, 2)
+  fineAmount        Decimal     @default(0) @db.Decimal(15, 2)
+  interestAmount    Decimal     @default(0) @db.Decimal(15, 2)
+  totalAmount       Decimal     @db.Decimal(15, 2)
+  barcode           String?
+  status            DarfStatus  @default(IDENTIFICADA)
+  origin            String
+  notes             String?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  deletedAt         DateTime?
+
+  paymentProofs     PaymentProof[]
+
+  @@index([officeId, status, dueDate])
+  @@index([officeId, cnpj])
+  @@index([companyId])
+}
+
+model PaymentProof {
+  id            String   @id @default(uuid())
+  darfId        String
+  darf          Darf     @relation(fields: [darfId], references: [id], onDelete: Cascade)
+  documentId    String?
+  document      Document? @relation(fields: [documentId], references: [id])
+  confirmedById String?
+  confirmedBy   User?    @relation(fields: [confirmedById], references: [id])
+  confirmedAt   DateTime @default(now())
+  notes         String?
+  createdAt     DateTime @default(now())
+
+  @@index([darfId])
+}
+
+model Alert {
+  id         String    @id @default(uuid())
+  officeId   String
+  office     Office    @relation(fields: [officeId], references: [id])
+  userId     String?
+  user       User?     @relation(fields: [userId], references: [id])
+  type       AlertType
+  title      String
+  message    String
+  entityType String?
+  entityId   String?
+  readAt     DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([officeId, readAt, createdAt])
+  @@index([officeId, type])
+}
+
+model AuditLog {
+  id         String      @id @default(uuid())
+  officeId   String
+  office     Office      @relation(fields: [officeId], references: [id])
+  userId     String?
+  user       User?       @relation(fields: [userId], references: [id])
+  action     String
+  entityType String
+  entityId   String
+  before     Json?
+  after      Json?
+  origin     AuditOrigin @default(UI)
+  createdAt  DateTime    @default(now())
+
+  @@index([officeId, createdAt])
+  @@index([officeId, entityType, entityId])
+  @@index([userId])
+}
