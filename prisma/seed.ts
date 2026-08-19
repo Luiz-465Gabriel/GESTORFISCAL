@@ -46,7 +46,7 @@ async function main() {
     data: {
       name: "Escritório Horizonte Contábil",
       timezone: "America/Sao_Paulo",
-      watchedFolderPath: "./data/inbox",
+      watchedFolderPath: process.env.WATCH_FOLDER ?? "./data/inbox",
       minConfidence: 0.85,
       weekendHolidayPolicy: "PRORROGAR",
     },
@@ -230,8 +230,9 @@ async function main() {
     });
   }
 
-  await mkdir(path.resolve("data/inbox/exemplos"), { recursive: true });
-  await mkdir(path.resolve("data/storage"), { recursive: true });
+  const inbox = process.env.WATCH_FOLDER ?? "./data/inbox";
+  await mkdir(path.resolve(inbox, "exemplos"), { recursive: true });
+  await mkdir(path.resolve(process.env.STORAGE_ROOT ?? "./data/storage"), { recursive: true });
 
   const autoPdf = await pdf([
     "DOCUMENTO FICTICIO PARA DEMONSTRACAO - NAO E UM FORMULARIO OFICIAL",
@@ -243,7 +244,7 @@ async function main() {
     "Data e hora da transmissao: 10/08/2026 14:32:10",
     "Identificador da declaracao: DCTFWEB-DEMO-0001",
   ]);
-  await writeFile("data/inbox/exemplos/recibo-dctfweb-aurora.pdf", autoPdf);
+  await writeFile(path.join(inbox, "exemplos/recibo-dctfweb-aurora.pdf"), autoPdf);
   await ingestDocument({ officeId: office.id, buffer: autoPdf, filename: "recibo-dctfweb-aurora.pdf", source: "SISTEMA", userId: admin.id });
 
   const pendingPdf = await pdf([
@@ -254,7 +255,7 @@ async function main() {
     "Periodo de apuracao: 07/2026",
     "Numero do recibo: 111.222.333",
   ]);
-  await writeFile("data/inbox/exemplos/recibo-indefinido.pdf", pendingPdf);
+  await writeFile(path.join(inbox, "exemplos/recibo-indefinido.pdf"), pendingPdf);
   await ingestDocument({ officeId: office.id, buffer: pendingPdf, filename: "recibo-indefinido.pdf", source: "SISTEMA", userId: admin.id });
 
   const darfDue = await pdf([

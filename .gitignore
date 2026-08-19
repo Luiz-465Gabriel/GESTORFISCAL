@@ -33,13 +33,12 @@ coverage
 
 # local data (uploads, inbox, processed)
 data/storage/**
-data/inbox/**
 data/processed/**
-!data/storage/.gitkeep
+data/inbox/*
 !data/inbox/.gitkeep
-!data/processed/.gitkeep
 !data/inbox/exemplos/
-!data/inbox/exemplos/**
+caixa-entrada/*
+!caixa-entrada/LEIA-ME.txt
 
 # typescript
 *.tsbuildinfo

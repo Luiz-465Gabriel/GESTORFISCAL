@@ -1,0 +1,7 @@
+Coloque nesta pasta os PDFs de recibos ou DARFs.
+
+O GestorFiscal identifica o documento pelo conteúdo (CNPJ, competência, recibo),
+nunca só pelo nome do arquivo.
+
+Depois de processar, o original é preservado internamente.
+Não é necessário instalar nenhum programa extra nesta pasta.

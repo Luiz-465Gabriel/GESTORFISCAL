@@ -1,9 +1,6 @@
 node_modules
 .next
 .git
-data/storage
-data/inbox
-data/processed
 coverage
 *.log
 .env
