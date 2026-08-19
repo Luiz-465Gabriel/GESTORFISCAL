@@ -4,7 +4,141 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GestorFiscal</title>
-  <link rel="stylesheet" href="css/gestorfiscal.css">
+  <style>
+:root {
+  --ink: #0b1f24;
+  --ink-800: #1a4450;
+  --ink-700: #2a5a68;
+  --brass: #c4a35a;
+  --paper: #fbf8f3;
+  --paper-2: #f3eee6;
+  --line: #e6dfd4;
+  --white: #fff;
+  --ok: #027a48;
+  --warn: #b54708;
+  --bad: #b42318;
+  --muted: #5c6b70;
+  --shadow: 0 1px 2px rgba(11, 31, 36, 0.06), 0 8px 24px rgba(11, 31, 36, 0.06);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.login {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  padding: 24px;
+}
+.login-card {
+  width: min(420px, 100%);
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+}
+.login-card h1 { margin: 8px 0 0; font-family: Georgia, serif; }
+.eyebrow { color: var(--brass); letter-spacing: .18em; text-transform: uppercase; font-size: 12px; }
+
+.app {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100%;
+}
+.side {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 18px 12px;
+}
+.brand { display: flex; gap: 10px; align-items: center; padding: 8px 10px 18px; border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 12px; }
+.logo {
+  width: 40px; height: 40px; border-radius: 10px; background: var(--brass); color: var(--ink);
+  display: grid; place-items: center; font-weight: 700;
+}
+.side a {
+  display: flex; justify-content: space-between; align-items: center;
+  color: rgba(255,255,255,.78); text-decoration: none; padding: 9px 12px; border-radius: 10px; font-size: 14px;
+}
+.side a:hover, .side a.active { background: rgba(255,255,255,.1); color: #fff; }
+.badge-count { background: var(--brass); color: var(--ink); border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 700; }
+.main { display: flex; flex-direction: column; min-width: 0; }
+.top {
+  background: var(--white); border-bottom: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center; padding: 12px 24px;
+}
+.content { padding: 24px; }
+h1.page { font-family: Georgia, serif; font-size: 30px; margin: 0 0 6px; }
+.sub { color: var(--muted); margin: 0 0 20px; max-width: 720px; }
+
+.grid { display: grid; gap: 14px; }
+.g-4 { grid-template-columns: repeat(4, 1fr); }
+.g-3 { grid-template-columns: repeat(3, 1fr); }
+.g-2 { grid-template-columns: repeat(2, 1fr); }
+.card { background: var(--white); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
+.metric { font-family: Georgia, serif; font-size: 36px; margin: 8px 0 0; }
+.muted { color: var(--muted); font-size: 13px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; color: var(--muted); font-weight: 600; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+td { padding: 10px 6px; border-bottom: 1px solid #f0ebe3; vertical-align: top; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+input, select, textarea, button { font: inherit; }
+input, select, textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: #fff;
+}
+label { display: block; font-size: 13px; margin-bottom: 10px; }
+label > span { display: block; margin-bottom: 4px; color: var(--ink-800); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.btn {
+  border: 0; border-radius: 10px; padding: 9px 14px; cursor: pointer; background: var(--ink); color: #fff;
+}
+.btn.sec { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.btn.danger { background: #fff; color: var(--bad); border: 1px solid #f0c2c2; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.flash { padding: 10px 12px; border-radius: 10px; margin-bottom: 14px; font-size: 14px; }
+.flash.ok { background: #e8f6ee; color: var(--ok); }
+.flash.err { background: #fdecec; color: var(--bad); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700;
+}
+.s-nao { background: #eef2f4; }
+.s-andamento { background: #e6f3fb; }
+.s-revisao { background: #fff4e5; }
+.s-pronta { background: #ece9ff; }
+.s-ok { background: #e8f6ee; }
+.s-atraso { background: #ffedd5; }
+.s-off { background: #f1f1f1; color: #555; }
+.s-bad { background: #fdecec; }
+
+.filters { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 14px; }
+pre.extract { background: var(--paper-2); padding: 12px; border-radius: 10px; max-height: 180px; overflow: auto; font-size: 12px; }
+
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; font-size: 12px; }
+.cal-day { background: var(--paper-2); min-height: 88px; border-radius: 10px; padding: 8px; }
+.hidden { display: none !important; }
+
+@media (max-width: 960px) {
+  .app { grid-template-columns: 1fr; }
+  .side { display: flex; gap: 8px; overflow: auto; }
+  .g-4, .g-3, .g-2, .filters, .row { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .g-4, .g-3, .g-2, .filters, .row { grid-template-columns: 1fr; }
+}
+
+  </style>
 </head>
 <body>
   <section id="login" class="login">
@@ -53,11 +187,1285 @@
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
     }
+window.GF = window.GF || {};
+
+GF.esc = function (value) {
+  return String(value ?? "").replace(/[&<>"']/g, function (char) {
+    return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char];
+  });
+};
+
+GF.uid = function () {
+  return "id-" + Math.random().toString(16).slice(2) + Date.now().toString(16);
+};
+
+GF.onlyDigits = function (value) {
+  return String(value || "").replace(/\D/g, "");
+};
+
+GF.checkDigit = function (base, weights) {
+  var sum = 0;
+  for (var i = 0; i < weights.length; i += 1) sum += Number(base[i]) * weights[i];
+  var rest = sum % 11;
+  return rest < 2 ? 0 : 11 - rest;
+};
+
+GF.isValidCnpj = function (value) {
+  var cnpj = GF.onlyDigits(value);
+  if (cnpj.length !== 14 || /^(\d)\1{13}$/.test(cnpj)) return false;
+  var d1 = GF.checkDigit(cnpj.slice(0, 12), [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]);
+  var d2 = GF.checkDigit(cnpj.slice(0, 12) + d1, [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]);
+  return cnpj === cnpj.slice(0, 12) + String(d1) + String(d2);
+};
+
+GF.formatCnpj = function (value) {
+  var d = GF.onlyDigits(value);
+  if (d.length !== 14) return value || "";
+  return d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5");
+};
+
+GF.buildCnpj = function (base12) {
+  var base = GF.onlyDigits(base12).padStart(12, "0").slice(0, 12);
+  var d1 = GF.checkDigit(base, [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]);
+  var d2 = GF.checkDigit(base + d1, [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]);
+  return base + String(d1) + String(d2);
+};
+
+GF.pad = function (n) {
+  return String(n).padStart(2, "0");
+};
+
+GF.today = function () {
+  var d = new Date();
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+};
+
+GF.parseBrDate = function (value) {
+  var m = String(value || "").match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  if (!m) return null;
+  var dt = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+  return isNaN(dt.getTime()) ? null : dt;
+};
+
+GF.formatBrDate = function (value) {
+  if (!value) return "—";
+  var d = value instanceof Date ? value : new Date(value);
+  if (isNaN(d.getTime())) return "—";
+  return GF.pad(d.getDate()) + "/" + GF.pad(d.getMonth() + 1) + "/" + d.getFullYear();
+};
+
+GF.formatBrDateTime = function (value) {
+  if (!value) return "—";
+  var d = value instanceof Date ? value : new Date(value);
+  if (isNaN(d.getTime())) return "—";
+  return GF.formatBrDate(d) + " " + GF.pad(d.getHours()) + ":" + GF.pad(d.getMinutes());
+};
+
+GF.addDays = function (date, amount) {
+  var d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  d.setDate(d.getDate() + amount);
+  return d;
+};
+
+GF.lastDay = function (year, month) {
+  return new Date(year, month, 0).getDate();
+};
+
+GF.sameDay = function (a, b) {
+  return a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+};
+
+GF.toDateKey = function (date) {
+  var d = date instanceof Date ? date : new Date(date);
+  return d.getFullYear() + "-" + GF.pad(d.getMonth() + 1) + "-" + GF.pad(d.getDate());
+};
+
+GF.fromDateKey = function (key) {
+  var p = String(key).split("-");
+  return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+};
+
+GF.formatBRL = function (cents) {
+  return (Number(cents || 0) / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+};
+
+GF.parseBRLToCents = function (value) {
+  var raw = String(value || "").replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".");
+  if (!raw) return 0;
+  return Math.round(Number(raw) * 100);
+};
+
+GF.roleLabel = {
+  ADMINISTRADOR: "Administrador",
+  GESTOR: "Gestor",
+  ANALISTA: "Analista",
+  CONSULTA: "Consulta",
+};
+
+GF.regimeLabel = {
+  SIMPLES_NACIONAL: "Simples Nacional",
+  LUCRO_PRESUMIDO: "Lucro Presumido",
+  LUCRO_REAL: "Lucro Real",
+  MEI: "MEI",
+  OUTROS: "Outros",
+};
+
+GF.statusEmpresa = { ATIVA: "Ativa", SUSPENSA: "Suspensa", ENCERRADA: "Encerrada" };
+GF.esfera = { FEDERAL: "Federal", ESTADUAL: "Estadual", MUNICIPAL: "Municipal" };
+GF.periodicidade = { MENSAL: "Mensal", TRIMESTRAL: "Trimestral", ANUAL: "Anual", EVENTUAL: "Eventual" };
+GF.statusEntrega = {
+  NAO_INICIADA: "Não iniciada",
+  EM_ANDAMENTO: "Em andamento",
+  AGUARDANDO_REVISAO: "Aguardando revisão",
+  PRONTA_PARA_TRANSMISSAO: "Pronta para transmissão",
+  TRANSMITIDA: "Transmitida",
+  TRANSMITIDA_EM_ATRASO: "Transmitida em atraso",
+  DISPENSADA: "Dispensada",
+  NAO_APLICAVEL: "Não aplicável",
+};
+GF.statusDarf = {
+  IDENTIFICADA: "Identificada",
+  A_VENCER: "A vencer",
+  VENCIDA: "Vencida",
+  PAGA: "Paga",
+  CANCELADA: "Cancelada",
+  EXIGE_CONFERENCIA: "Exige conferência",
+};
+
+window.GF = window.GF || {};
+
+GF.can = function (role, action) {
+  var map = {
+    ADMINISTRADOR: ["all"],
+    GESTOR: ["all"],
+    ANALISTA: ["entregas", "upload", "classificar", "darfs"],
+    CONSULTA: [],
+  };
+  if (!role) return false;
+  if (map[role].indexOf("all") >= 0) return true;
+  return map[role].indexOf(action) >= 0;
+};
+
+GF.isOpen = function (status) {
+  return ["TRANSMITIDA", "TRANSMITIDA_EM_ATRASO", "DISPENSADA", "NAO_APLICAVEL"].indexOf(status) < 0;
+};
+
+GF.canTransition = function (from, to) {
+  var t = {
+    NAO_INICIADA: ["EM_ANDAMENTO", "AGUARDANDO_REVISAO", "PRONTA_PARA_TRANSMISSAO", "DISPENSADA", "NAO_APLICAVEL"],
+    EM_ANDAMENTO: ["AGUARDANDO_REVISAO", "PRONTA_PARA_TRANSMISSAO", "DISPENSADA", "NAO_APLICAVEL", "NAO_INICIADA"],
+    AGUARDANDO_REVISAO: ["EM_ANDAMENTO", "PRONTA_PARA_TRANSMISSAO", "DISPENSADA"],
+    PRONTA_PARA_TRANSMISSAO: ["EM_ANDAMENTO", "TRANSMITIDA", "TRANSMITIDA_EM_ATRASO", "DISPENSADA"],
+    TRANSMITIDA: ["TRANSMITIDA_EM_ATRASO"],
+    TRANSMITIDA_EM_ATRASO: ["TRANSMITIDA"],
+    DISPENSADA: ["NAO_INICIADA", "NAO_APLICAVEL"],
+    NAO_APLICAVEL: ["NAO_INICIADA", "DISPENSADA"],
+  };
+  return from === to || (t[from] || []).indexOf(to) >= 0;
+};
+
+GF.transmittedStatus = function (when, due) {
+  var end = new Date(due.getFullYear(), due.getMonth(), due.getDate(), 23, 59, 59);
+  return when.getTime() <= end.getTime() ? "TRANSMITIDA" : "TRANSMITIDA_EM_ATRASO";
+};
+
+GF.calculateDue = function (year, month, periodicity, rule) {
+  if (periodicity === "EVENTUAL") return new Date(year, (month || 1) - 1, 1);
+  if (periodicity === "ANUAL") {
+    var dueYear = year + (rule.dueMonthOffset || 1);
+    var m = rule.dueMonthOfYear || 3;
+    var d = Math.min(rule.dueDayOfYearMonth || 31, GF.lastDay(dueYear, m));
+    return new Date(dueYear, m - 1, d);
+  }
+  var dueMonth = (month || 1) + (rule.dueMonthOffset || 1);
+  var dueYear2 = year;
+  while (dueMonth > 12) { dueMonth -= 12; dueYear2 += 1; }
+  var day = Math.min(rule.dueDayOfMonth || 15, GF.lastDay(dueYear2, dueMonth));
+  return new Date(dueYear2, dueMonth - 1, day);
+};
+
+GF.adjustDue = function (original, holidays, policy) {
+  var keys = {};
+  (holidays || []).forEach(function (h) { keys[h.date] = true; });
+  var current = new Date(original.getFullYear(), original.getMonth(), original.getDate());
+  var guard = 0;
+  function blocked(dt) {
+    var week = dt.getDay();
+    return week === 0 || week === 6 || keys[GF.toDateKey(dt)];
+  }
+  while (blocked(current) && guard < 15) {
+    current = GF.addDays(current, policy === "ANTECIPAR" ? -1 : 1);
+    guard += 1;
+  }
+  return current;
+};
+
+GF.competenceLabel = function (year, month, quarter) {
+  if (quarter) return quarter + "º trim/" + year;
+  if (month) return GF.pad(month) + "/" + year;
+  return String(year);
+};
+
+GF.shouldAutoClassify = function (input) {
+  return input.kind === "RECIBO" &&
+    input.confidence >= input.minConfidence &&
+    Boolean(input.companyId && input.obligationId && input.deliveryId) &&
+    !input.divergence;
+};
+
+window.GF = window.GF || {};
+
+GF.findCnpj = function (text) {
+  var m = text.replace(/\s/g, "").match(/\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}/);
+  return m ? GF.onlyDigits(m[0]) : "";
+};
+
+GF.findCompetence = function (text) {
+  var labeled = text.match(/(?:compet[eê]ncia|per[ií]odo(?:\s+de\s+apura[cç][aã]o)?)\s*[:\-]?\s*(\d{2}\/\d{4})/i);
+  if (labeled) return labeled[1];
+  var loose = text.match(/\b(0[1-9]|1[0-2])\/(20\d{2})\b/);
+  return loose ? loose[1] + "/" + loose[2] : "";
+};
+
+GF.findLabeled = function (text, labels) {
+  var stop = "\\s+(?:CNPJ|Raz[aã]o social|Nome|Per[ií]odo|N[uú]mero|Data|Identificador|C[oó]digo|Valor|Vencimento|Multa|Juros)";
+  for (var i = 0; i < labels.length; i += 1) {
+    var re = new RegExp(labels[i] + "\\s*[:\\-]?\\s*(.+?)(?=" + stop + "|$)", "i");
+    var m = text.match(re);
+    if (m) return m[1].trim();
+  }
+  return "";
+};
+
+GF.runExtractors = function (text, filename) {
+  var body = String(text || "");
+  if (/DCTFWEB/i.test(body) && /RECIBO/i.test(body)) {
+    var cnpj = GF.findCnpj(body);
+    var competence = GF.findCompetence(body);
+    var receipt = GF.findLabeled(body, ["n[uú]mero do recibo", "recibo"]);
+    var when = GF.findLabeled(body, ["data e hora da transmiss[aã]o"]);
+    var score = (cnpj ? 0.35 : 0) + (competence ? 0.25 : 0) + (receipt ? 0.2 : 0) + (when ? 0.1 : 0) + 0.1;
+    return { extractorId: "recibo-dctfweb-demo", confidence: Math.min(score, 0.99), fields: {
+      documentKind: "RECIBO", obligationAcronym: "DCTFWEB", cnpj: cnpj, competence: competence,
+      receiptNumber: receipt, transmittedAt: when, legalName: GF.findLabeled(body, ["raz[aã]o social"]),
+    }};
+  }
+  var models = [
+    [/EFD[-\s]?REINF/i, "EFD-REINF"], [/ESOCIAL|E-SOCIAL/i, "ESOCIAL"], [/PGDAS/i, "PGDAS-D"],
+    [/DEFIS/i, "DEFIS"], [/\bGIA\b/i, "GIA"], [/ISS/i, "ISS-MUN"],
+  ];
+  for (var i = 0; i < models.length; i += 1) {
+    if (models[i][0].test(body) && /RECIBO|PROTOCOLO|TRANSMISS/i.test(body)) {
+      return { extractorId: "recibo-acessorias-demo", confidence: 0.9, fields: {
+        documentKind: "RECIBO", obligationAcronym: models[i][1], cnpj: GF.findCnpj(body),
+        competence: GF.findCompetence(body), receiptNumber: GF.findLabeled(body, ["recibo", "protocolo"]),
+      }};
+    }
+  }
+  if (/DARF|DOCUMENTO DE ARRECADA/i.test(body)) {
+    var due = GF.findLabeled(body, ["vencimento", "data de vencimento"]);
+    var total = GF.findLabeled(body, ["valor total", "valor principal"]);
+    var code = (GF.findLabeled(body, ["c[oó]digo da receita", "receita"]).match(/\d{3,6}/) || [])[0] || "";
+    var score2 = 0.25 + (GF.findCnpj(body) ? 0.2 : 0) + (code ? 0.2 : 0) + (due ? 0.15 : 0) + (total ? 0.15 : 0);
+    return { extractorId: "darf-demo", confidence: Math.min(score2, 0.98), fields: {
+      documentKind: "DARF", cnpj: GF.findCnpj(body), revenueCode: code, dueDate: due,
+      totalAmount: total, taxDescription: GF.findLabeled(body, ["descri[cç][aã]o", "tributo"]) || "Tributo (texto do documento)",
+      apurationPeriod: GF.findCompetence(body),
+    }};
+  }
+  var genericCnpj = GF.findCnpj(body);
+  var genericComp = GF.findCompetence(body);
+  if (genericCnpj || genericComp) {
+    return { extractorId: "generico", confidence: genericCnpj && genericComp ? 0.42 : 0.28, fields: {
+      documentKind: "OUTRO", cnpj: genericCnpj, competence: genericComp,
+    }};
+  }
+  return { extractorId: "nenhum", confidence: 0, fields: { documentKind: "OUTRO", filename: filename || "" } };
+};
+
+GF.sha256 = async function (buffer) {
+  var hash = await crypto.subtle.digest("SHA-256", buffer);
+  return Array.from(new Uint8Array(hash)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+};
+
+window.GF = window.GF || {};
+
+GF.KEY = "gestorfiscal-painel-v1";
+
+GF.blank = function () {
+  return {
+    office: {
+      name: "Escritório Horizonte Contábil",
+      timezone: "America/Sao_Paulo",
+      minConfidence: 0.85,
+      weekendHolidayPolicy: "PRORROGAR",
+    },
+    users: [],
+    companies: [],
+    obligations: [],
+    links: [],
+    holidays: [],
+    competences: [],
+    deliveries: [],
+    documents: [],
+    pendings: [],
+    darfs: [],
+    alerts: [],
+    audit: [],
+  };
+};
+
+GF.load = function () {
+  try {
+    var raw = localStorage.getItem(GF.KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      ["holidays", "competences", "deliveries", "documents", "pendings", "darfs", "alerts", "audit", "links"].forEach(function (k) {
+        parsed[k] = parsed[k] || [];
+      });
+      return parsed;
+    }
+  } catch (e) {}
+  var seeded = GF.seed();
+  GF.save(seeded);
+  return seeded;
+};
+
+GF.save = function (db) {
+  localStorage.setItem(GF.KEY, JSON.stringify(db));
+};
+
+GF.audit = function (db, user, action, entity, before, after) {
+  db.audit.unshift({
+    id: GF.uid(),
+    at: new Date().toISOString(),
+    user: user ? user.name : "Sistema",
+    action: action,
+    entity: entity,
+    before: before || null,
+    after: after || null,
+  });
+  db.audit = db.audit.slice(0, 300);
+};
+
+GF.seed = function () {
+  var db = GF.blank();
+  var today = GF.today();
+  var month = today.getMonth() + 1;
+  var year = today.getFullYear();
+  var cnpjAurora = GF.buildCnpj("112223330001");
+  var cnpjBrisa = GF.buildCnpj("445556660001");
+  var cnpjNimbus = GF.buildCnpj("778889990001");
+  var cnpjLitoral = GF.buildCnpj("223334440001");
+  var cnpjOficina = GF.buildCnpj("556667770001");
+
+  db.users = [
+    { id: "u-admin", name: "Ana Admin", email: "admin@gestorfiscal.local", password: "Demo@123", role: "ADMINISTRADOR", active: true },
+    { id: "u-gestor", name: "Gabriel Gestor", email: "gestor@gestorfiscal.local", password: "Demo@123", role: "GESTOR", active: true },
+    { id: "u-analista", name: "Livia Analista", email: "analista@gestorfiscal.local", password: "Demo@123", role: "ANALISTA", active: true },
+    { id: "u-consulta", name: "Carlos Consulta", email: "consulta@gestorfiscal.local", password: "Demo@123", role: "CONSULTA", active: true },
+  ];
+
+  db.companies = [
+    { id: "c-aurora", legalName: "Aurora Alimentos LTDA", tradeName: "Aurora", cnpj: cnpjAurora, taxRegime: "LUCRO_REAL", responsibleId: "u-analista", email: "aurora@exemplo.local", phone: "(11) 4000-1000", status: "ATIVA", start: "2024-01-01", notes: "Empresa fictícia." },
+    { id: "c-brisa", legalName: "Brisa Confecções ME", tradeName: "Brisa", cnpj: cnpjBrisa, taxRegime: "SIMPLES_NACIONAL", responsibleId: "u-analista", status: "ATIVA", start: "2025-03-01" },
+    { id: "c-nimbus", legalName: "Nimbus Serviços Digitais LTDA", tradeName: "Nimbus", cnpj: cnpjNimbus, taxRegime: "LUCRO_PRESUMIDO", responsibleId: "u-gestor", status: "ATIVA", start: "2023-06-01" },
+    { id: "c-litoral", legalName: "Litoral Serviços Municipais LTDA", tradeName: "Litoral ISS", cnpj: cnpjLitoral, taxRegime: "SIMPLES_NACIONAL", responsibleId: "u-analista", status: "ATIVA" },
+    { id: "c-oficina", legalName: "Oficina Encerrada LTDA", tradeName: "", cnpj: cnpjOficina, taxRegime: "LUCRO_PRESUMIDO", status: "ENCERRADA", start: "2020-01-01", end: "2025-12-31" },
+  ];
+
+  var defs = [
+    ["DCTFWEB", "DCTFWeb", "FEDERAL", "MENSAL", 15, 1, ["SIMPLES_NACIONAL", "LUCRO_PRESUMIDO", "LUCRO_REAL", "OUTROS"]],
+    ["EFD-REINF", "EFD-Reinf", "FEDERAL", "MENSAL", 15, 1, ["LUCRO_PRESUMIDO", "LUCRO_REAL"]],
+    ["ESOCIAL", "eSocial", "FEDERAL", "MENSAL", 15, 1, ["SIMPLES_NACIONAL", "LUCRO_PRESUMIDO", "LUCRO_REAL", "OUTROS"]],
+    ["EFD-CONTRIB", "EFD-Contribuições", "FEDERAL", "MENSAL", 15, 1, ["LUCRO_PRESUMIDO", "LUCRO_REAL"]],
+    ["EFD-ICMS", "EFD-ICMS/IPI", "ESTADUAL", "MENSAL", 15, 1, ["SIMPLES_NACIONAL", "LUCRO_PRESUMIDO", "LUCRO_REAL", "OUTROS"]],
+    ["MIT", "MIT", "FEDERAL", "MENSAL", 20, 1, ["SIMPLES_NACIONAL", "LUCRO_PRESUMIDO", "LUCRO_REAL", "OUTROS"]],
+    ["PGDAS-D", "PGDAS-D", "FEDERAL", "MENSAL", 20, 1, ["SIMPLES_NACIONAL"]],
+    ["DEFIS", "DEFIS", "FEDERAL", "ANUAL", 31, 1, ["SIMPLES_NACIONAL"]],
+    ["DESTDA", "DESTDA", "ESTADUAL", "MENSAL", 20, 1, ["SIMPLES_NACIONAL"]],
+    ["GIA", "GIA", "ESTADUAL", "MENSAL", 18, 1, ["LUCRO_PRESUMIDO", "LUCRO_REAL"]],
+    ["ISS-MUN", "ISS municipal", "MUNICIPAL", "MENSAL", 10, 1, ["SIMPLES_NACIONAL", "LUCRO_PRESUMIDO", "LUCRO_REAL", "OUTROS"]],
+  ];
+  db.obligations = defs.map(function (d, i) {
+    return {
+      id: "o-" + i,
+      acronym: d[0], name: d[1], sphere: d[2], periodicity: d[3], expectedReceiptType: "RECIBO_" + d[0],
+      active: true,
+      rule: { dueDayOfMonth: d[4], dueMonthOffset: d[5], dueMonthOfYear: d[0] === "DEFIS" ? 3 : null, dueDayOfYearMonth: d[0] === "DEFIS" ? 31 : null, regimes: d[6], notes: "Regra ilustrativa do escritório. Não é prazo legal embutido." },
+    };
+  });
+
+  function ob(acronym) {
+    return db.obligations.find(function (o) { return o.acronym === acronym; });
+  }
+  var links = [
+    ["c-aurora", ["DCTFWEB", "EFD-REINF", "ESOCIAL", "EFD-CONTRIB", "EFD-ICMS", "GIA"]],
+    ["c-nimbus", ["DCTFWEB", "EFD-REINF", "ESOCIAL", "EFD-CONTRIB"]],
+    ["c-brisa", ["PGDAS-D", "DEFIS", "DESTDA", "ESOCIAL"]],
+    ["c-litoral", ["PGDAS-D", "ISS-MUN", "ESOCIAL"]],
+  ];
+  links.forEach(function (pair) {
+    pair[1].forEach(function (acronym) {
+      db.links.push({ companyId: pair[0], obligationId: ob(acronym).id, applicable: true });
+    });
+  });
+
+  db.holidays = [{ date: year + "-01-01", name: "Confraternização Universal (configurado pelo escritório)" }];
+
+  var compId = "k-" + year + "-" + month;
+  db.competences = [{ id: compId, year: year, month: month, quarter: 0, label: GF.competenceLabel(year, month) }];
+
+  db.links.forEach(function (link) {
+    var company = db.companies.find(function (c) { return c.id === link.companyId; });
+    var obligation = db.obligations.find(function (o) { return o.id === link.obligationId; });
+    if (!company || company.status !== "ATIVA" || !obligation.active) return;
+    if (obligation.rule.regimes.indexOf(company.taxRegime) < 0) return;
+    if (obligation.periodicity === "ANUAL" && month !== 12) return;
+    var original = GF.calculateDue(year, month, obligation.periodicity, obligation.rule);
+    var adjusted = GF.adjustDue(original, db.holidays, db.office.weekendHolidayPolicy);
+    db.deliveries.push({
+      id: GF.uid(),
+      companyId: company.id,
+      obligationId: obligation.id,
+      competenceId: compId,
+      status: "NAO_INICIADA",
+      originalDue: GF.toDateKey(original),
+      adjustedDue: GF.toDateKey(adjusted),
+      responsibleId: company.responsibleId,
+      notes: "",
+      history: [{ at: new Date().toISOString(), to: "NAO_INICIADA", reason: "Geração da competência" }],
+    });
+  });
+
+  function findDel(companyId, acronym) {
+    var obligation = ob(acronym);
+    return db.deliveries.find(function (d) { return d.companyId === companyId && d.obligationId === obligation.id; });
+  }
+  var auroraDctf = findDel("c-aurora", "DCTFWEB");
+  var brisaPgdas = findDel("c-brisa", "PGDAS-D");
+  var nimbusReinf = findDel("c-nimbus", "EFD-REINF");
+  var litoralIss = findDel("c-litoral", "ISS-MUN");
+  if (auroraDctf) {
+    auroraDctf.adjustedDue = GF.toDateKey(today);
+    auroraDctf.originalDue = GF.toDateKey(today);
+    auroraDctf.status = "TRANSMITIDA";
+    auroraDctf.transmittedAt = new Date(today.getFullYear(), today.getMonth(), Math.max(today.getDate() - 2, 1), 14, 32).toISOString();
+    auroraDctf.history.push({ at: auroraDctf.transmittedAt, to: "TRANSMITIDA", reason: "Recibo identificado automaticamente" });
+  }
+  if (brisaPgdas) {
+    brisaPgdas.status = "EM_ANDAMENTO";
+    brisaPgdas.adjustedDue = GF.toDateKey(GF.addDays(today, -8));
+  }
+  if (nimbusReinf) nimbusReinf.adjustedDue = GF.toDateKey(GF.addDays(today, 5));
+  if (litoralIss) litoralIss.status = "AGUARDANDO_REVISAO";
+
+  db.documents.push({
+    id: "doc-auto",
+    filename: "recibo-dctfweb-aurora.txt",
+    kind: "RECIBO",
+    source: "Demonstração",
+    sha256: "demo-auto",
+    confidence: 0.99,
+    extractorId: "recibo-dctfweb-demo",
+    text: "DOCUMENTO FICTICIO\nRECIBO DE ENTREGA - DCTFWEB\nCNPJ: " + GF.formatCnpj(cnpjAurora) + "\nRazao social: Aurora Alimentos LTDA\nPeriodo de apuracao: " + GF.pad(month) + "/" + year + "\nNumero do recibo: 90.10.0.5.000001",
+    at: new Date().toISOString(),
+  });
+  db.documents.push({
+    id: "doc-pend",
+    filename: "recibo-indefinido.txt",
+    kind: "OUTRO",
+    source: "Demonstração",
+    sha256: "demo-pend",
+    confidence: 0.42,
+    extractorId: "generico",
+    text: "DOCUMENTO FICTICIO\nCOMPROVANTE DE TRANSMISSAO\nCNPJ: 00.000.000/0001-91\nRazao social: Empresa Nao Cadastrada LTDA\nPeriodo de apuracao: 07/2026",
+    at: new Date().toISOString(),
+  });
+  db.pendings.push({
+    id: "p1",
+    documentId: "doc-pend",
+    status: "PENDENTE",
+    reason: "Confiança abaixo do mínimo; empresa não cadastrada.",
+    suggestedCompanyId: "",
+    suggestedObligationId: "",
+  });
+
+  db.darfs = [
+    { id: "d1", companyId: "c-nimbus", cnpj: cnpjNimbus, revenueCode: "2089", taxDescription: "IRPJ estimativa (texto demonstrativo)", period: "07/2026", due: year + "-08-31", principal: 125040, fine: 0, interest: 0, total: 125040, status: "A_VENCER", origin: "documento fictício" },
+    { id: "d2", companyId: "c-brisa", cnpj: cnpjBrisa, revenueCode: "1708", taxDescription: "DAS demonstrativo", period: "06/2026", due: year + "-07-20", principal: 89015, fine: 0, interest: 0, total: 89015, status: "VENCIDA", origin: "documento fictício" },
+    { id: "d3", companyId: "c-aurora", cnpj: cnpjAurora, revenueCode: "2484", taxDescription: "CSLL demonstrativa", period: "05/2026", due: year + "-06-30", principal: 320000, fine: 0, interest: 0, total: 320000, status: "PAGA", origin: "confirmação manual fictícia", paidNote: "Pago só após confirmação. A guia não comprova pagamento." },
+  ];
+
+  db.alerts = [
+    { id: "a1", title: "Prazo próximo", message: "Há obrigações com vencimento na janela imediata." },
+    { id: "a2", title: "DARF vencido", message: "Existe guia vencida sem comprovação de pagamento." },
+    { id: "a3", title: "Documento em conferência", message: "Um recibo foi enviado para classificação humana." },
+  ];
+
+  GF.audit(db, db.users[0], "sistema.seed", "Office", null, { ok: true });
+  return db;
+};
+
+GF.generateMonth = function (db, year, month, user) {
+  var created = 0;
+  var skipped = 0;
+  var label = GF.competenceLabel(year, month);
+  var existing = db.competences.find(function (c) { return c.year === year && c.month === month; });
+  if (!existing) {
+    existing = { id: GF.uid(), year: year, month: month, quarter: 0, label: label };
+    db.competences.push(existing);
+  }
+  db.links.forEach(function (link) {
+    var company = db.companies.find(function (c) { return c.id === link.companyId && !c.deleted; });
+    var obligation = db.obligations.find(function (o) { return o.id === link.obligationId && o.active && !o.deleted; });
+    if (!company || company.status !== "ATIVA" || !obligation) { skipped += 1; return; }
+    if (obligation.rule.regimes.indexOf(company.taxRegime) < 0) { skipped += 1; return; }
+    if (obligation.periodicity === "EVENTUAL") { skipped += 1; return; }
+    var dup = db.deliveries.find(function (d) { return d.companyId === company.id && d.obligationId === obligation.id && d.competenceId === existing.id && !d.deleted; });
+    if (dup) { skipped += 1; return; }
+    var original = GF.calculateDue(year, month, obligation.periodicity, obligation.rule);
+    var adjusted = GF.adjustDue(original, db.holidays, db.office.weekendHolidayPolicy);
+    db.deliveries.push({
+      id: GF.uid(),
+      companyId: company.id,
+      obligationId: obligation.id,
+      competenceId: existing.id,
+      status: "NAO_INICIADA",
+      originalDue: GF.toDateKey(original),
+      adjustedDue: GF.toDateKey(adjusted),
+      responsibleId: company.responsibleId,
+      notes: "",
+      history: [{ at: new Date().toISOString(), to: "NAO_INICIADA", reason: "Geração da competência" }],
+    });
+    created += 1;
+  });
+  GF.audit(db, user, "competence.generate", "Competencia", null, { year: year, month: month, created: created, skipped: skipped });
+  return { created: created, skipped: skipped };
+};
+
+GF.companyByCnpj = function (db, cnpj) {
+  return db.companies.find(function (c) { return c.cnpj === GF.onlyDigits(cnpj) && !c.deleted; });
+};
+
+GF.associate = function (db, doc, extraction, user) {
+  var fields = extraction.fields;
+  var min = db.office.minConfidence;
+  var company = fields.cnpj ? GF.companyByCnpj(db, fields.cnpj) : null;
+  if (fields.documentKind === "DARF") {
+    var due = GF.parseBrDate(fields.dueDate) || GF.today();
+    var today = GF.today();
+    var auto = extraction.confidence >= min && fields.revenueCode && fields.dueDate;
+    var status = auto ? (due < today ? "VENCIDA" : "A_VENCER") : "EXIGE_CONFERENCIA";
+    db.darfs.unshift({
+      id: GF.uid(),
+      companyId: company ? company.id : "",
+      cnpj: fields.cnpj || "",
+      revenueCode: fields.revenueCode || "0000",
+      taxDescription: fields.taxDescription || "Não informado",
+      period: fields.apurationPeriod || "",
+      due: GF.toDateKey(due),
+      principal: GF.parseBRLToCents(fields.totalAmount),
+      fine: 0,
+      interest: 0,
+      total: GF.parseBRLToCents(fields.totalAmount),
+      status: status,
+      origin: "upload no painel",
+    });
+    doc.kind = "DARF";
+    return auto ? "DARF registrado. A guia não comprova pagamento." : "DARF enviado para conferência.";
+  }
+
+  var obligation = fields.obligationAcronym
+    ? db.obligations.find(function (o) { return o.acronym === fields.obligationAcronym; })
+    : null;
+  var monthYear = fields.competence ? fields.competence.split("/") : [];
+  var competence = monthYear.length === 2
+    ? db.competences.find(function (c) { return c.month === Number(monthYear[0]) && c.year === Number(monthYear[1]); })
+    : null;
+  var delivery = company && obligation && competence
+    ? db.deliveries.find(function (d) { return d.companyId === company.id && d.obligationId === obligation.id && d.competenceId === competence.id && !d.deleted; })
+    : null;
+  var autoRecibo = GF.shouldAutoClassify({
+    kind: fields.documentKind,
+    confidence: extraction.confidence,
+    minConfidence: min,
+    companyId: company && company.id,
+    obligationId: obligation && obligation.id,
+    deliveryId: delivery && delivery.id,
+  });
+  if (autoRecibo) {
+    var when = GF.parseBrDate(fields.transmittedAt) || new Date();
+    delivery.status = GF.transmittedStatus(when, GF.fromDateKey(delivery.adjustedDue));
+    delivery.transmittedAt = when.toISOString();
+    delivery.documentId = doc.id;
+    delivery.history.push({ at: delivery.transmittedAt, to: delivery.status, reason: "Associação automática por recibo" });
+    doc.kind = "RECIBO";
+    GF.audit(db, user, "delivery.auto_transmit", "Entrega", null, { id: delivery.id, status: delivery.status });
+    return "Obrigação atualizada automaticamente para " + GF.statusEntrega[delivery.status] + ".";
+  }
+  var reasons = [];
+  if (extraction.confidence < min) reasons.push("Confiança abaixo do mínimo");
+  if (!company) reasons.push("Empresa não identificada");
+  if (!obligation) reasons.push("Obrigação não identificada");
+  if (!competence) reasons.push("Competência não encontrada");
+  if (company && obligation && competence && !delivery) reasons.push("Entrega da competência não gerada");
+  db.pendings.unshift({
+    id: GF.uid(),
+    documentId: doc.id,
+    status: "PENDENTE",
+    reason: reasons.join("; ") || "Revisão humana exigida",
+    suggestedCompanyId: company ? company.id : "",
+    suggestedObligationId: obligation ? obligation.id : "",
+    suggestedCompetence: fields.competence || "",
+  });
+  db.alerts.unshift({ id: GF.uid(), title: "Documento em conferência", message: reasons[0] || "Recibo aguardando classificação." });
+  return "Enviado para Pendências de classificação.";
+};
+
+window.GF = window.GF || {};
+
+GF.state = {
+  db: null,
+  user: null,
+  flash: "",
+  flashErr: "",
+};
+
+function $(id) { return document.getElementById(id); }
+
+function pillEntrega(status) {
+  var cls = {
+    NAO_INICIADA: "s-nao", EM_ANDAMENTO: "s-andamento", AGUARDANDO_REVISAO: "s-revisao",
+    PRONTA_PARA_TRANSMISSAO: "s-pronta", TRANSMITIDA: "s-ok", TRANSMITIDA_EM_ATRASO: "s-atraso",
+    DISPENSADA: "s-off", NAO_APLICAVEL: "s-off",
+  }[status] || "s-nao";
+  return '<span class="pill ' + cls + '">' + GF.esc(GF.statusEntrega[status]) + "</span>";
+}
+
+function pillDarf(status) {
+  var cls = { A_VENCER: "s-revisao", VENCIDA: "s-bad", PAGA: "s-ok", EXIGE_CONFERENCIA: "s-atraso", IDENTIFICADA: "s-nao", CANCELADA: "s-off" }[status] || "s-nao";
+  return '<span class="pill ' + cls + '">' + GF.esc(GF.statusDarf[status]) + "</span>";
+}
+
+function companyName(id) {
+  var c = GF.state.db.companies.find(function (x) { return x.id === id; });
+  return c ? c.legalName : "—";
+}
+function obligationAcronym(id) {
+  var o = GF.state.db.obligations.find(function (x) { return x.id === id; });
+  return o ? o.acronym : "—";
+}
+function userName(id) {
+  var u = GF.state.db.users.find(function (x) { return x.id === id; });
+  return u ? u.name : "—";
+}
+function competenceLabel(id) {
+  var c = GF.state.db.competences.find(function (x) { return x.id === id; });
+  return c ? c.label : "—";
+}
+
+function header(title, sub, extra) {
+  return '<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap"><div><h1 class="page">' +
+    GF.esc(title) + "</h1><p class=\"sub\">" + GF.esc(sub) + "</p></div>" + (extra || "") + "</div>" +
+    (GF.state.flash ? '<div class="flash ok">' + GF.esc(GF.state.flash) + "</div>" : "") +
+    (GF.state.flashErr ? '<div class="flash err">' + GF.esc(GF.state.flashErr) + "</div>" : "");
+}
+
+function setFlash(ok, err) {
+  GF.state.flash = ok || "";
+  GF.state.flashErr = err || "";
+}
+
+function persist() {
+  GF.save(GF.state.db);
+}
+
+GF.route = function () {
+  var hash = (location.hash || "#/painel").replace("#/", "");
+  var parts = hash.split("/");
+  return { name: parts[0] || "painel", id: parts[1] || "" };
+};
+
+function nav() {
+  var pending = GF.state.db.pendings.filter(function (p) { return p.status === "PENDENTE"; }).length;
+  var items = [
+    ["painel", "Painel"], ["empresas", "Empresas"], ["obrigacoes", "Obrigações"], ["agenda", "Agenda fiscal"],
+    ["competencias", "Competências"], ["recibos", "Recibos"], ["pendencias", "Pendências"], ["darfs", "DARFs"],
+    ["usuarios", "Usuários"], ["configuracoes", "Configurações"], ["auditoria", "Auditoria"],
+  ];
+  var r = GF.route().name;
+  return items.map(function (it) {
+    var count = it[0] === "pendencias" && pending ? '<span class="badge-count">' + pending + "</span>" : "";
+    return '<a href="#/' + it[0] + '" class="' + (r === it[0] ? "active" : "") + '"><span>' + it[1] + "</span>" + count + "</a>";
+  }).join("");
+}
+
+function renderLogin() {
+  $("app").classList.add("hidden");
+  $("login").classList.remove("hidden");
+}
+
+function renderShell() {
+  $("login").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("officeName").textContent = GF.state.db.office.name;
+  $("userName").textContent = GF.state.user.name;
+  $("userRole").textContent = GF.roleLabel[GF.state.user.role];
+  $("sideNav").innerHTML = nav();
+  var r = GF.route();
+  var html = "";
+  if (r.name === "empresas" && r.id === "nova") html = viewEmpresaForm();
+  else if (r.name === "empresas" && r.id) html = viewEmpresaForm(r.id);
+  else if (r.name === "obrigacoes" && r.id) html = viewObrigacao(r.id);
+  else {
+    var views = {
+      painel: viewPainel, empresas: viewEmpresas, obrigacoes: viewObrigacoes, agenda: viewAgenda,
+      competencias: viewCompetencias, recibos: viewRecibos, pendencias: viewPendencias, darfs: viewDarfs,
+      usuarios: viewUsuarios, configuracoes: viewConfig, auditoria: viewAuditoria,
+    };
+    html = (views[r.name] || viewPainel)();
+  }
+  $("content").innerHTML = html;
+  bindView();
+  GF.state.flash = "";
+  GF.state.flashErr = "";
+}
+
+function viewPainel() {
+  var today = GF.today();
+  var deliveries = GF.state.db.deliveries.filter(function (d) { return !d.deleted; });
+  var open = deliveries.filter(function (d) { return GF.isOpen(d.status); });
+  function dueIn(days) {
+    var limit = GF.addDays(today, days);
+    return open.filter(function (d) {
+      var dt = GF.fromDateKey(d.adjustedDue);
+      return dt > today && dt <= limit;
+    }).length;
+  }
+  var dueToday = open.filter(function (d) { return GF.sameDay(GF.fromDateKey(d.adjustedDue), today); }).length;
+  var overdue = open.filter(function (d) { return GF.fromDateKey(d.adjustedDue) < today; }).length;
+  var transmitted = deliveries.filter(function (d) { return d.status === "TRANSMITIDA" || d.status === "TRANSMITIDA_EM_ATRASO"; });
+  var onTime = transmitted.filter(function (d) { return d.status === "TRANSMITIDA"; }).length;
+  var pending = GF.state.db.pendings.filter(function (p) { return p.status === "PENDENTE"; }).length;
+  var darfsDue = GF.state.db.darfs.filter(function (d) { return d.status === "A_VENCER" || d.status === "IDENTIFICADA"; }).length;
+  var darfsOver = GF.state.db.darfs.filter(function (d) { return d.status === "VENCIDA"; }).length;
+  var darfsRev = GF.state.db.darfs.filter(function (d) { return d.status === "EXIGE_CONFERENCIA"; }).length;
+  var rate = transmitted.length ? Math.round(onTime * 100 / transmitted.length) : 0;
+  var attention = open.filter(function (d) {
+    var dt = GF.fromDateKey(d.adjustedDue);
+    return dt <= today;
+  }).slice(0, 8).map(function (d) {
+    return "<div style=\"display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f0ebe3\"><div><b>" +
+      GF.esc(obligationAcronym(d.obligationId)) + "</b> · " + GF.esc(companyName(d.companyId)) +
+      "<div class=\"muted\">Vencimento " + GF.esc(GF.formatBrDate(GF.fromDateKey(d.adjustedDue))) + "</div></div>" + pillEntrega(d.status) + "</div>";
+  }).join("") || "<p class=\"muted\">Nada vencido ou vencendo hoje.</p>";
+  var alerts = GF.state.db.alerts.slice(0, 6).map(function (a) {
+    return "<div style=\"padding:8px 0;border-bottom:1px solid #f0ebe3\"><b>" + GF.esc(a.title) + "</b><div class=\"muted\">" + GF.esc(a.message) + "</div></div>";
+  }).join("");
+  return header("Painel", "Situação das obrigações e DARFs. Cores acompanham o texto da situação.") +
+    '<div class="grid g-4">' +
+    metric("Vencem hoje", dueToday, "Ação imediata") +
+    metric("Vencidas", overdue, "Fora do prazo") +
+    metric("Recibos em conferência", pending, "Revisão humana") +
+    metric("DARFs vencidos", darfsOver, "Pagamento não comprovado") +
+    "</div><div class=\"grid g-4\" style=\"margin-top:14px\">" +
+    metric("A vencer em 3 dias", dueIn(3), "") + metric("7 dias", dueIn(7), "") + metric("15 dias", dueIn(15), "") + metric("30 dias", dueIn(30), "") +
+    "</div><div class=\"grid g-3\" style=\"margin-top:14px\">" +
+    '<div class="card"><div class="muted">Entregues no prazo</div><div class="metric">' + rate + '%</div><p class="muted">' + transmitted.length + " já transmitidas nesta base.</p></div>" +
+    '<div class="card"><div class="muted">DARFs a vencer</div><div class="metric">' + darfsDue + '</div><p class="muted">Guia emitida não comprova pagamento.</p></div>' +
+    '<div class="card"><div class="muted">DARFs em conferência</div><div class="metric">' + darfsRev + "</div></div></div>" +
+    '<div class="grid g-2" style="margin-top:14px"><div class="card"><h3>Obrigações que exigem atenção</h3>' + attention +
+    '</div><div class="card"><h3>Alertas internos</h3>' + alerts + "</div></div>";
+}
+
+function metric(label, value, hint) {
+  return '<div class="card"><div class="muted">' + GF.esc(label) + '</div><div class="metric">' + value + '</div><p class="muted">' + GF.esc(hint || "") + "</p></div>";
+}
+
+function viewEmpresas() {
+  var rows = GF.state.db.companies.filter(function (c) { return !c.deleted; }).map(function (c) {
+    return "<tr data-search=\"" + GF.esc((c.legalName + " " + c.cnpj).toLowerCase()) + "\"><td><a href=\"#/empresas/" + c.id + "\">" + GF.esc(c.legalName) + "</a><div class=\"muted\">" + GF.esc(c.tradeName || "") +
+      "</div></td><td class=\"tabular\">" + GF.esc(GF.formatCnpj(c.cnpj)) + "</td><td>" + GF.esc(GF.regimeLabel[c.taxRegime]) +
+      "</td><td>" + GF.esc(userName(c.responsibleId)) + "</td><td>" + GF.esc(GF.statusEmpresa[c.status]) + "</td></tr>";
+  }).join("");
+  var btn = GF.can(GF.state.user.role, "all") ? '<a class="btn" href="#/empresas/nova">Nova empresa</a>' : "";
+  return header("Empresas", "Cadastro das empresas atendidas. O CNPJ é validado e não pode se repetir.", btn) +
+    '<input id="qSearch" placeholder="Pesquisar razão social ou CNPJ" style="max-width:420px;margin-bottom:12px">' +
+    '<div class="card"><table><thead><tr><th>Empresa</th><th>CNPJ</th><th>Regime</th><th>Responsável</th><th>Situação</th></tr></thead><tbody>' +
+    rows + "</tbody></table></div>";
+}
+
+function viewEmpresaForm(id) {
+  var c = id ? GF.state.db.companies.find(function (x) { return x.id === id; }) : {};
+  var users = GF.state.db.users.map(function (u) {
+    return '<option value="' + u.id + '"' + (c.responsibleId === u.id ? " selected" : "") + ">" + GF.esc(u.name) + "</option>";
+  }).join("");
+  return header(id ? c.legalName : "Nova empresa", "O CNPJ é validado. Não há exclusão definitiva.") +
+    '<form id="formEmpresa" class="card"><input type="hidden" name="id" value="' + GF.esc(c.id || "") + '">' +
+    '<div class="row"><label><span>Razão social</span><input name="legalName" required value="' + GF.esc(c.legalName || "") + '"></label>' +
+    '<label><span>Nome fantasia</span><input name="tradeName" value="' + GF.esc(c.tradeName || "") + '"></label></div>' +
+    '<div class="row"><label><span>CNPJ</span><input name="cnpj" required value="' + GF.esc(c.cnpj ? GF.formatCnpj(c.cnpj) : "") + '"></label>' +
+    '<label><span>Regime</span><select name="taxRegime">' + options(GF.regimeLabel, c.taxRegime) + "</select></label></div>" +
+    '<div class="row"><label><span>Responsável interno</span><select name="responsibleId"><option value="">Não definido</option>' + users +
+    '</select></label><label><span>Situação</span><select name="status">' + options(GF.statusEmpresa, c.status || "ATIVA") + "</select></label></div>" +
+    '<div class="row"><label><span>E-mail</span><input name="email" value="' + GF.esc(c.email || "") + '"></label>' +
+    '<label><span>Telefone</span><input name="phone" value="' + GF.esc(c.phone || "") + '"></label></div>' +
+    '<label><span>Observações</span><textarea name="notes" rows="3">' + GF.esc(c.notes || "") + "</textarea></label>" +
+    '<div class="actions"><button class="btn" type="submit">Salvar</button>' +
+    (id ? '<button class="btn danger" type="button" id="btnDelEmpresa">Desativar (exclusão lógica)</button>' : "") +
+    "</div></form>";
+}
+
+function options(map, selected) {
+  return Object.keys(map).map(function (k) {
+    return '<option value="' + k + '"' + (selected === k ? " selected" : "") + ">" + GF.esc(map[k]) + "</option>";
+  }).join("");
+}
+
+function viewObrigacoes() {
+  var rows = GF.state.db.obligations.filter(function (o) { return !o.deleted; }).map(function (o) {
+    return "<tr><td><a href=\"#/obrigacoes/" + o.id + "\">" + GF.esc(o.acronym) + "</a></td><td>" + GF.esc(o.name) +
+      "</td><td>" + GF.esc(GF.esfera[o.sphere]) + "</td><td>" + GF.esc(GF.periodicidade[o.periodicity]) +
+      "</td><td>" + (o.active ? "Ativa" : "Inativa") + "</td></tr>";
+  }).join("");
+  var form = GF.can(GF.state.user.role, "all") ? '<form id="formObrigacao" class="card"><h3>Nova obrigação</h3>' +
+    '<label><span>Nome</span><input name="name" required></label><label><span>Sigla</span><input name="acronym" required></label>' +
+    '<label><span>Esfera</span><select name="sphere">' + options(GF.esfera) + "</select></label>" +
+    '<label><span>Periodicidade</span><select name="periodicity">' + options(GF.periodicidade) + "</select></label>" +
+    '<label><span>Tipo de recibo esperado</span><input name="expectedReceiptType"></label>' +
+    '<label><span>Dia do vencimento (regra do escritório)</span><input name="dueDay" value="15"></label>' +
+    '<label><span>Meses após a competência</span><input name="offset" value="1"></label>' +
+    '<button class="btn" type="submit">Cadastrar</button></form>' : "";
+  return header("Obrigações acessórias", "Prazos e aplicabilidade vêm destas regras. Nada de calendário legal no código.") +
+    '<div class="grid g-2"><div class="card"><table><thead><tr><th>Sigla</th><th>Nome</th><th>Esfera</th><th>Periodicidade</th><th></th></tr></thead><tbody>' +
+    rows + "</tbody></table></div>" + form + "</div>";
+}
+
+function viewObrigacao(id) {
+  var o = GF.state.db.obligations.find(function (x) { return x.id === id; });
+  var companies = GF.state.db.links.filter(function (l) { return l.obligationId === id && l.applicable; }).map(function (l) {
+    return "<li>" + GF.esc(companyName(l.companyId)) + "</li>";
+  }).join("");
+  return header(o.acronym, o.name + " · " + GF.esfera[o.sphere] + " · " + GF.periodicidade[o.periodicity]) +
+    '<div class="grid g-2"><div class="card"><h3>Regra de vencimento</h3><p>Dia ' + (o.rule.dueDayOfMonth || "—") +
+    " / mês +" + o.rule.dueMonthOffset + "</p><p class=\"muted\">" + GF.esc(o.rule.notes) + "</p></div>" +
+    "<div class=\"card\"><h3>Empresas obrigadas</h3><ul>" + companies + "</ul></div></div>";
+}
+
+function viewAgenda() {
+  var visao = ($("visao") && $("visao").value) || "lista";
+  var rows = GF.state.db.deliveries.filter(function (d) { return !d.deleted; }).map(function (d) {
+    var opts = Object.keys(GF.statusEntrega).map(function (k) {
+      return '<option value="' + k + '"' + (d.status === k ? " selected" : "") + ">" + GF.statusEntrega[k] + "</option>";
+    }).join("");
+    var form = GF.can(GF.state.user.role, "entregas") || GF.can(GF.state.user.role, "all")
+      ? '<form class="formStatus" data-id="' + d.id + '"><select name="status">' + opts + '</select><input name="due" value="' +
+        GF.formatBrDate(GF.fromDateKey(d.adjustedDue)) + '"><input name="notes" placeholder="Motivo do ajuste"><button class="btn sec" type="submit">Atualizar</button></form>'
+      : "";
+    return "<tr><td>" + GF.esc(companyName(d.companyId)) + "</td><td>" + GF.esc(obligationAcronym(d.obligationId)) +
+      "</td><td>" + GF.esc(competenceLabel(d.competenceId)) + "</td><td>" + GF.esc(GF.formatBrDate(GF.fromDateKey(d.originalDue))) +
+      "</td><td>" + GF.esc(GF.formatBrDate(GF.fromDateKey(d.adjustedDue))) + "</td><td>" + GF.esc(userName(d.responsibleId)) +
+      "</td><td>" + pillEntrega(d.status) + form + "</td></tr>";
+  }).join("");
+  var today = GF.today();
+  var year = today.getFullYear();
+  var month = today.getMonth() + 1;
+  var first = new Date(year, month - 1, 1);
+  var offset = (first.getDay() + 6) % 7;
+  var last = GF.lastDay(year, month);
+  var cells = "";
+  var i;
+  for (i = 0; i < offset; i += 1) cells += "<div class=\"cal-day\"></div>";
+  for (i = 1; i <= last; i += 1) {
+    var key = GF.toDateKey(new Date(year, month - 1, i));
+    var items = GF.state.db.deliveries.filter(function (d) { return d.adjustedDue === key && !d.deleted; }).slice(0, 3)
+      .map(function (d) { return "<div>" + GF.esc(obligationAcronym(d.obligationId)) + "</div>"; }).join("");
+    cells += '<div class="cal-day"><b>' + i + "</b>" + items + "</div>";
+  }
+  return header("Agenda fiscal", "Lista e calendário. Exportação em CSV no botão ao lado.", '<button class="btn sec" id="btnCsv">Exportar CSV</button>') +
+    '<div class="card" style="margin-bottom:14px"><label><span>Visão</span><select id="visaoAgenda"><option value="lista">Lista</option><option value="calendario">Calendário</option></select></label></div>' +
+    '<div id="agendaLista" class="card"><table><thead><tr><th>Empresa</th><th>Obrigação</th><th>Competência</th><th>Prazo original</th><th>Prazo ajustado</th><th>Responsável</th><th>Situação</th></tr></thead><tbody>' +
+    rows + '</tbody></table></div><div id="agendaCal" class="card hidden"><h3>Calendário ' + GF.pad(month) + "/" + year +
+    '</h3><div class="cal">' + cells + "</div></div>";
+}
+
+function viewCompetencias() {
+  var groups = GF.state.db.competences.map(function (c) {
+    var items = GF.state.db.deliveries.filter(function (d) { return d.competenceId === c.id && !d.deleted; }).map(function (d) {
+      return "<div style=\"display:flex;justify-content:space-between;padding:6px 0\"><span>" + GF.esc(companyName(d.companyId)) +
+        " · " + GF.esc(obligationAcronym(d.obligationId)) + "</span>" + pillEntrega(d.status) + "</div>";
+    }).join("");
+    return '<div class="card"><h3>' + GF.esc(c.label) + "</h3>" + items + "</div>";
+  }).join("");
+  var form = GF.can(GF.state.user.role, "all") ? '<form id="formGerar" class="card"><h3>Gerar competências</h3><div class="row">' +
+    '<label><span>Ano</span><input name="year" value="' + GF.today().getFullYear() + '"></label>' +
+    '<label><span>Mês</span><input name="month" value="' + (GF.today().getMonth() + 1) + '"></label></div>' +
+    '<button class="btn" type="submit">Gerar</button><p class="muted">A operação não duplica entregas já existentes.</p></form>' : "";
+  return header("Controle por competência", "Gera as entregas a partir das regras cadastradas.") + form + '<div class="grid" style="margin-top:14px">' + groups + "</div>";
+}
+
+function viewRecibos() {
+  var rows = GF.state.db.documents.map(function (d) {
+    return "<tr><td>" + GF.esc(d.filename) + "</td><td>" + GF.esc(d.source) + "</td><td>" + GF.esc(d.kind) +
+      "</td><td>" + Number(d.confidence).toFixed(2) + "</td><td>" + GF.esc(GF.formatBrDateTime(d.at)) + "</td></tr>";
+  }).join("");
+  var form = GF.can(GF.state.user.role, "upload") || GF.can(GF.state.user.role, "all")
+    ? '<form id="formUpload" class="card"><p>Envie um PDF digital, TXT ou cole o texto. O nome do arquivo <b>não</b> conclui a obrigação.</p>' +
+      '<label><span>Arquivo</span><input type="file" name="file" accept=".pdf,.txt,.png,.jpg,.jpeg"></label>' +
+      '<label><span>Ou cole o texto do recibo/DARF</span><textarea name="texto" rows="6" placeholder="RECIBO DE ENTREGA - DCTFWEB..."></textarea></label>' +
+      '<button class="btn" type="submit">Processar</button></form>' : "";
+  return header("Recibos processados", "A associação usa CNPJ, competência e identificadores do conteúdo.") +
+    form + '<div class="card" style="margin-top:14px"><table><thead><tr><th>Arquivo</th><th>Origem</th><th>Tipo</th><th>Confiança</th><th>Quando</th></tr></thead><tbody>' +
+    rows + "</tbody></table></div>";
+}
+
+function viewPendencias() {
+  var items = GF.state.db.pendings.filter(function (p) { return p.status === "PENDENTE"; }).map(function (p) {
+    var doc = GF.state.db.documents.find(function (d) { return d.id === p.documentId; }) || {};
+    var companies = GF.state.db.companies.map(function (c) { return '<option value="' + c.id + '"' + (p.suggestedCompanyId === c.id ? " selected" : "") + ">" + GF.esc(c.legalName) + "</option>"; }).join("");
+    var obs = GF.state.db.obligations.map(function (o) { return '<option value="' + o.id + '"' + (p.suggestedObligationId === o.id ? " selected" : "") + ">" + GF.esc(o.acronym) + "</option>"; }).join("");
+    var comps = GF.state.db.competences.map(function (c) { return '<option value="' + c.id + '">' + GF.esc(c.label) + "</option>"; }).join("");
+    return '<div class="card"><h3>' + GF.esc(doc.filename || "Documento") + "</h3><p class=\"muted\">" + GF.esc(p.reason) +
+      "</p><pre class=\"extract\">" + GF.esc(doc.text || "") + "</pre>" +
+      (GF.can(GF.state.user.role, "classificar") || GF.can(GF.state.user.role, "all")
+        ? '<form class="formPend" data-id="' + p.id + '"><div class="row"><label><span>Empresa</span><select name="companyId"><option value="">Selecione</option>' + companies +
+          '</select></label><label><span>Obrigação</span><select name="obligationId"><option value="">Selecione</option>' + obs +
+          '</select></label></div><label><span>Competência</span><select name="competenceId">' + comps +
+          '</select></label><input name="notes" placeholder="Correção / observação"><div class="actions">' +
+          '<button class="btn" name="decision" value="approve" type="submit">Aprovar</button>' +
+          '<button class="btn sec" name="decision" value="reject" type="submit">Rejeitar</button></div></form>'
+        : "") + "</div>";
+  }).join("") || '<div class="card">Nenhuma pendência no momento.</div>';
+  return header("Pendências de classificação", "Documentos cuja identificação automática não foi suficientemente confiável.") + items;
+}
+
+function viewDarfs() {
+  var rows = GF.state.db.darfs.filter(function (d) { return !d.deleted; }).map(function (d) {
+    var form = GF.can(GF.state.user.role, "darfs") || GF.can(GF.state.user.role, "all")
+      ? '<form class="formDarf" data-id="' + d.id + '"><select name="status">' + options(GF.statusDarf, d.status) +
+        '</select><label class="muted"><input type="checkbox" name="confirm"> Confirmo o pagamento manualmente</label><button class="btn sec" type="submit">Atualizar</button></form>'
+      : "";
+    return "<tr><td>" + GF.esc(companyName(d.companyId)) + "<div class=\"muted\">" + GF.esc(GF.formatCnpj(d.cnpj)) +
+      "</div></td><td>" + GF.esc(d.revenueCode) + "<div class=\"muted\">" + GF.esc(d.taxDescription) + "</div></td><td>" +
+      GF.esc(d.period) + "</td><td>" + GF.esc(GF.formatBrDate(GF.fromDateKey(d.due))) + "</td><td>" + GF.formatBRL(d.total) +
+      "</td><td>" + pillDarf(d.status) + form + "</td></tr>";
+  }).join("");
+  return header("DARFs", "Identificar a guia não comprova pagamento. Não há internet banking.") +
+    '<div class="card"><table><thead><tr><th>Empresa</th><th>Receita</th><th>Período</th><th>Vencimento</th><th>Total</th><th>Situação</th></tr></thead><tbody>' +
+    rows + "</tbody></table></div>";
+}
+
+function viewUsuarios() {
+  if (!GF.can(GF.state.user.role, "all")) return header("Usuários", "Seu perfil não gerencia usuários.");
+  var rows = GF.state.db.users.filter(function (u) { return !u.deleted; }).map(function (u) {
+    return "<tr><td>" + GF.esc(u.name) + "</td><td>" + GF.esc(u.email) + "</td><td>" + GF.esc(GF.roleLabel[u.role]) +
+      "</td><td>" + (u.active ? "Ativo" : "Inativo") + "</td></tr>";
+  }).join("");
+  return header("Usuários e permissões", "Perfis: Administrador, Gestor, Analista e Consulta.") +
+    '<div class="grid g-2"><div class="card"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th></th></tr></thead><tbody>' +
+    rows + '</tbody></table></div><form id="formUser" class="card"><h3>Novo usuário</h3>' +
+    '<label><span>Nome</span><input name="name" required></label><label><span>E-mail</span><input name="email" required></label>' +
+    '<label><span>Senha</span><input name="password" type="password" required></label>' +
+    '<label><span>Perfil</span><select name="role">' + options(GF.roleLabel) + "</select></label>" +
+    '<button class="btn" type="submit">Cadastrar</button></form></div>';
+}
+
+function viewConfig() {
+  var o = GF.state.db.office;
+  var hol = GF.state.db.holidays.map(function (h) { return "<li>" + GF.esc(GF.formatBrDate(GF.fromDateKey(h.date))) + " — " + GF.esc(h.name) + "</li>"; }).join("");
+  return header("Configurações", "Fuso, confiança mínima e feriados do escritório. Dados ficam neste navegador.") +
+    '<div class="grid g-2"><form id="formCfg" class="card">' +
+    '<label><span>Nome do escritório</span><input name="name" value="' + GF.esc(o.name) + '"></label>' +
+    '<label><span>Confiança mínima (0 a 1)</span><input name="minConfidence" value="' + o.minConfidence + '"></label>' +
+    '<label><span>Fim de semana / feriado</span><select name="weekendHolidayPolicy"><option value="PRORROGAR"' +
+    (o.weekendHolidayPolicy === "PRORROGAR" ? " selected" : "") + ">Prorrogar</option>" +
+    '<option value="ANTECIPAR"' + (o.weekendHolidayPolicy === "ANTECIPAR" ? " selected" : "") + ">Antecipar</option></select></label>" +
+    '<button class="btn" type="submit">Salvar</button></form>' +
+    '<div class="card"><h3>Feriados</h3><ul>' + hol + '</ul><form id="formHoliday">' +
+    '<label><span>Data dd/mm/aaaa</span><input name="date"></label><label><span>Nome</span><input name="name"></label>' +
+    '<button class="btn" type="submit">Adicionar</button></form>' +
+    '<hr><button class="btn danger" type="button" id="btnReset">Restaurar dados de demonstração</button></div></div>';
+}
+
+function viewAuditoria() {
+  var rows = GF.state.db.audit.map(function (a) {
+    return "<tr><td>" + GF.esc(GF.formatBrDateTime(a.at)) + "</td><td>" + GF.esc(a.user) + "</td><td>" + GF.esc(a.action) +
+      "</td><td>" + GF.esc(a.entity) + "</td></tr>";
+  }).join("");
+  return header("Auditoria", "Operações relevantes neste navegador. Senhas não são exibidas na tabela.") +
+    '<div class="card"><table><thead><tr><th>Quando</th><th>Usuário</th><th>Operação</th><th>Entidade</th></tr></thead><tbody>' +
+    rows + "</tbody></table></div>";
+}
+
+function formData(form) {
+  var o = {};
+  new FormData(form).forEach(function (v, k) { o[k] = String(v); });
+  return o;
+}
+
+function bindView() {
+  var q = $("qSearch");
+  if (q) q.addEventListener("input", function () {
+    var raw = q.value.toLowerCase();
+    var digits = GF.onlyDigits(raw);
+    document.querySelectorAll("#content tbody tr").forEach(function (tr) {
+      var hay = tr.getAttribute("data-search") || "";
+      tr.style.display = !raw || hay.indexOf(raw) >= 0 || (digits && hay.indexOf(digits) >= 0) ? "" : "none";
+    });
+  });
+
+  var fe = $("formEmpresa");
+  if (fe) fe.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!GF.can(GF.state.user.role, "all")) return setFlash("", "Sem permissão.") || renderShell();
+    var f = formData(fe);
+    if (!GF.isValidCnpj(f.cnpj)) { setFlash("", "CNPJ inválido."); return renderShell(); }
+    var cnpj = GF.onlyDigits(f.cnpj);
+    var dup = GF.state.db.companies.find(function (c) { return c.cnpj === cnpj && c.id !== f.id && !c.deleted; });
+    if (dup) { setFlash("", "Já existe empresa com este CNPJ."); return renderShell(); }
+    if (f.id) {
+      var cur = GF.state.db.companies.find(function (c) { return c.id === f.id; });
+      Object.assign(cur, { legalName: f.legalName, tradeName: f.tradeName, cnpj: cnpj, taxRegime: f.taxRegime, responsibleId: f.responsibleId, status: f.status, email: f.email, phone: f.phone, notes: f.notes });
+      GF.audit(GF.state.db, GF.state.user, "company.update", "Empresa", null, { id: f.id });
+    } else {
+      GF.state.db.companies.push({ id: GF.uid(), legalName: f.legalName, tradeName: f.tradeName, cnpj: cnpj, taxRegime: f.taxRegime, responsibleId: f.responsibleId, status: f.status, email: f.email, phone: f.phone, notes: f.notes });
+      GF.audit(GF.state.db, GF.state.user, "company.create", "Empresa", null, { cnpj: cnpj });
+    }
+    persist(); setFlash("Empresa salva."); location.hash = "#/empresas"; renderShell();
+  });
+  var delE = $("btnDelEmpresa");
+  if (delE) delE.addEventListener("click", function () {
+    var id = fe.querySelector("[name=id]").value;
+    var cur = GF.state.db.companies.find(function (c) { return c.id === id; });
+    cur.deleted = true; cur.status = "ENCERRADA";
+    GF.audit(GF.state.db, GF.state.user, "company.soft_delete", "Empresa", { id: id }, { deleted: true });
+    persist(); setFlash("Empresa desativada (exclusão lógica)."); location.hash = "#/empresas"; renderShell();
+  });
+
+  var fo = $("formObrigacao");
+  if (fo) fo.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = formData(fo);
+    GF.state.db.obligations.push({
+      id: GF.uid(), acronym: f.acronym.toUpperCase(), name: f.name, sphere: f.sphere, periodicity: f.periodicity,
+      expectedReceiptType: f.expectedReceiptType || "RECIBO", active: true,
+      rule: { dueDayOfMonth: Number(f.dueDay || 15), dueMonthOffset: Number(f.offset || 1), regimes: ["SIMPLES_NACIONAL", "LUCRO_PRESUMIDO", "LUCRO_REAL", "OUTROS"], notes: "Regra cadastrada no painel." },
+    });
+    persist(); setFlash("Obrigação cadastrada."); renderShell();
+  });
+
+  document.querySelectorAll(".formStatus").forEach(function (form) {
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var f = formData(form);
+      var d = GF.state.db.deliveries.find(function (x) { return x.id === form.getAttribute("data-id"); });
+      if (!GF.canTransition(d.status, f.status)) { setFlash("", "Transição de situação não permitida."); return renderShell(); }
+      var before = d.status;
+      d.status = f.status;
+      var parsed = GF.parseBrDate(f.due);
+      if (parsed) d.adjustedDue = GF.toDateKey(parsed);
+      d.notes = f.notes;
+      d.history.push({ at: new Date().toISOString(), from: before, to: f.status, reason: f.notes || "Atualização manual" });
+      GF.audit(GF.state.db, GF.state.user, "delivery.update", "Entrega", { status: before }, { status: d.status });
+      persist(); setFlash("Entrega atualizada. O prazo original foi preservado."); renderShell();
+    });
+  });
+
+  var vis = $("visaoAgenda");
+  if (vis) vis.addEventListener("change", function () {
+    $("agendaLista").classList.toggle("hidden", vis.value === "calendario");
+    $("agendaCal").classList.toggle("hidden", vis.value !== "calendario");
+  });
+  var csv = $("btnCsv");
+  if (csv) csv.addEventListener("click", exportCsv);
+
+  var fg = $("formGerar");
+  if (fg) fg.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = formData(fg);
+    var r = GF.generateMonth(GF.state.db, Number(f.year), Number(f.month), GF.state.user);
+    persist(); setFlash("Geração concluída: " + r.created + " criadas, " + r.skipped + " ignoradas."); renderShell();
+  });
+
+  var fu = $("formUpload");
+  if (fu) fu.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var file = fu.file.files[0];
+    var pasted = fu.texto.value;
+    if (file) {
+      var reader = new FileReader();
+      reader.onload = async function () {
+        var text = "";
+        if (file.name.toLowerCase().match(/\.txt$/)) text = String(reader.result);
+        else if (file.name.toLowerCase().match(/\.pdf$/) && window.pdfjsLib) {
+          try {
+            var pdf = await pdfjsLib.getDocument({ data: new Uint8Array(reader.result) }).promise;
+            var pages = [];
+            for (var i = 1; i <= pdf.numPages; i += 1) {
+              var pg = await pdf.getPage(i);
+              var content = await pg.getTextContent();
+              pages.push(content.items.map(function (it) { return it.str; }).join(" "));
+            }
+            text = pages.join("\n");
+          } catch (e) { text = ""; }
+        } else text = pasted;
+        await ingest(file.name, text, reader.result);
+      };
+      if (file.name.toLowerCase().match(/\.txt$/)) reader.readAsText(file);
+      else reader.readAsArrayBuffer(file);
+    } else if (pasted.trim()) {
+      ingest("texto-colado.txt", pasted, pasted);
+    } else {
+      setFlash("", "Selecione um arquivo ou cole o texto.");
+      renderShell();
+    }
+  });
+
+  document.querySelectorAll(".formPend").forEach(function (form) {
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var f = formData(form);
+      var p = GF.state.db.pendings.find(function (x) { return x.id === form.getAttribute("data-id"); });
+      var decision = ev.submitter && ev.submitter.value;
+      if (decision === "reject") {
+        p.status = "REJEITADA"; p.reviewedAt = new Date().toISOString();
+        GF.audit(GF.state.db, GF.state.user, "classification.reject", "Pendencia", null, { id: p.id });
+        persist(); setFlash("Pendência rejeitada."); return renderShell();
+      }
+      var delivery = GF.state.db.deliveries.find(function (d) {
+        return d.companyId === f.companyId && d.obligationId === f.obligationId && d.competenceId === f.competenceId && !d.deleted;
+      });
+      if (!delivery) { setFlash("", "Não há entrega para essa combinação. Gere a competência antes."); return renderShell(); }
+      var when = new Date();
+      delivery.status = GF.transmittedStatus(when, GF.fromDateKey(delivery.adjustedDue));
+      delivery.transmittedAt = when.toISOString();
+      delivery.documentId = p.documentId;
+      delivery.history.push({ at: delivery.transmittedAt, to: delivery.status, reason: f.notes || "Classificação manual" });
+      p.status = "APROVADA"; p.userCorrection = f;
+      GF.audit(GF.state.db, GF.state.user, "classification.approve", "Pendencia", null, { deliveryId: delivery.id });
+      persist(); setFlash("Associação aprovada e obrigação atualizada."); renderShell();
+    });
+  });
+
+  document.querySelectorAll(".formDarf").forEach(function (form) {
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var f = formData(form);
+      var d = GF.state.db.darfs.find(function (x) { return x.id === form.getAttribute("data-id"); });
+      if (f.status === "PAGA" && f.confirm !== "on") {
+        setFlash("", "Marcar como paga exige confirmação. A guia identificada não comprova pagamento.");
+        return renderShell();
+      }
+      d.status = f.status;
+      GF.audit(GF.state.db, GF.state.user, "darf.update", "DARF", null, { id: d.id, status: d.status });
+      persist(); setFlash("DARF atualizado."); renderShell();
+    });
+  });
+
+  var fuu = $("formUser");
+  if (fuu) fuu.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = formData(fuu);
+    GF.state.db.users.push({ id: GF.uid(), name: f.name, email: f.email.toLowerCase(), password: f.password, role: f.role, active: true });
+    GF.audit(GF.state.db, GF.state.user, "user.create", "Usuario", null, { email: f.email, password: "[redacted]" });
+    persist(); setFlash("Usuário cadastrado."); renderShell();
+  });
+
+  var fc = $("formCfg");
+  if (fc) fc.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = formData(fc);
+    GF.state.db.office.name = f.name;
+    GF.state.db.office.minConfidence = Number(f.minConfidence);
+    GF.state.db.office.weekendHolidayPolicy = f.weekendHolidayPolicy;
+    persist(); setFlash("Configurações salvas."); renderShell();
+  });
+  var fh = $("formHoliday");
+  if (fh) fh.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = formData(fh);
+    var dt = GF.parseBrDate(f.date);
+    if (!dt) { setFlash("", "Data inválida."); return renderShell(); }
+    GF.state.db.holidays.push({ date: GF.toDateKey(dt), name: f.name || "Feriado" });
+    persist(); setFlash("Feriado cadastrado."); renderShell();
+  });
+  var rst = $("btnReset");
+  if (rst) rst.addEventListener("click", function () {
+    if (!confirm("Isso substitui os dados deste navegador pelos dados fictícios de demonstração.")) return;
+    GF.state.db = GF.seed();
+    persist();
+    setFlash("Demonstração restaurada.");
+    renderShell();
+  });
+}
+
+async function ingest(filename, text, raw) {
+  var buf = typeof raw === "string" ? new TextEncoder().encode(raw) : raw;
+  var hash = await GF.sha256(buf);
+  if (GF.state.db.documents.some(function (d) { return d.sha256 === hash; })) {
+    setFlash("Arquivo já processado. O mesmo conteúdo não gera registro duplicado.");
+    return renderShell();
+  }
+  var extraction = GF.runExtractors(text, filename);
+  var doc = {
+    id: GF.uid(), filename: filename, kind: extraction.fields.documentKind, source: "Upload no painel",
+    sha256: hash, confidence: extraction.confidence, extractorId: extraction.extractorId, text: String(text || "").slice(0, 8000),
+    at: new Date().toISOString(),
+  };
+  GF.state.db.documents.unshift(doc);
+  var msg = GF.associate(GF.state.db, doc, extraction, GF.state.user);
+  persist();
+  setFlash(msg);
+  renderShell();
+}
+
+function exportCsv() {
+  var lines = ["Empresa;CNPJ;Obrigacao;Competencia;PrazoOriginal;PrazoAjustado;Responsavel;Situacao"];
+  GF.state.db.deliveries.filter(function (d) { return !d.deleted; }).forEach(function (d) {
+    var c = GF.state.db.companies.find(function (x) { return x.id === d.companyId; }) || {};
+    lines.push([c.legalName, c.cnpj, obligationAcronym(d.obligationId), competenceLabel(d.competenceId), d.originalDue, d.adjustedDue, userName(d.responsibleId), d.status].join(";"));
+  });
+  var blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "agenda-fiscal.csv";
+  a.click();
+}
+
+GF.start = function () {
+  GF.state.db = GF.load();
+  var saved = sessionStorage.getItem("gf-user");
+  if (saved) GF.state.user = GF.state.db.users.find(function (u) { return u.email === saved && u.active && !u.deleted; });
+  $("formLogin").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var email = $("email").value.toLowerCase().trim();
+    var password = $("password").value;
+    var user = GF.state.db.users.find(function (u) { return u.email === email && u.password === password && u.active && !u.deleted; });
+    if (!user) {
+      $("loginError").textContent = "E-mail ou senha inválidos.";
+      $("loginError").classList.remove("hidden");
+      return;
+    }
+    GF.state.user = user;
+    sessionStorage.setItem("gf-user", user.email);
+    location.hash = "#/painel";
+    renderShell();
+  });
+  $("btnSair").addEventListener("click", function () {
+    sessionStorage.removeItem("gf-user");
+    GF.state.user = null;
+    renderLogin();
+  });
+  window.addEventListener("hashchange", function () {
+    if (GF.state.user) renderShell();
+  });
+  if (GF.state.user) renderShell();
+  else renderLogin();
+};
+
+document.addEventListener("DOMContentLoaded", GF.start);
+
   </script>
-  <script src="js/util.js"></script>
-  <script src="js/regras.js"></script>
-  <script src="js/extracao.js"></script>
-  <script src="js/dados.js"></script>
-  <script src="js/app.js"></script>
 </body>
 </html>
