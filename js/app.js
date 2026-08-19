@@ -76,14 +76,28 @@ function nav() {
   }).join("");
 }
 
+function hideEl(el) {
+  el.classList.add("hidden");
+  el.setAttribute("hidden", "");
+  el.style.display = "none";
+}
+
+function showEl(el, display) {
+  el.classList.remove("hidden");
+  el.removeAttribute("hidden");
+  el.style.display = display;
+}
+
 function renderLogin() {
-  $("app").classList.add("hidden");
-  $("login").classList.remove("hidden");
+  hideEl($("app"));
+  showEl($("login"), "grid");
+  document.body.style.background = "#0b1f24";
 }
 
 function renderShell() {
-  $("login").classList.add("hidden");
-  $("app").classList.remove("hidden");
+  hideEl($("login"));
+  showEl($("app"), "grid");
+  document.body.style.background = "#fbf8f3";
   $("officeName").textContent = GF.state.db.office.name;
   $("userName").textContent = GF.state.user.name;
   $("userRole").textContent = GF.roleLabel[GF.state.user.role];
@@ -620,6 +634,8 @@ GF.start = function () {
     if (!user) {
       $("loginError").textContent = "E-mail ou senha inválidos.";
       $("loginError").classList.remove("hidden");
+      $("loginError").removeAttribute("hidden");
+      $("loginError").style.display = "block";
       return;
     }
     GF.state.user = user;

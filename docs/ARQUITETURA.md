@@ -20,19 +20,21 @@ A versão anterior pedia Docker, PostgreSQL e Redis. Neste computador a virtuali
 ## Arquivos
 
 ```
-index.html
+GestorFiscal.html   arquivo único para abrir no navegador
+index.html          mesma página (nome genérico)
 css/gestorfiscal.css
-js/util.js      CNPJ, datas, dinheiro
-js/regras.js    prazos, permissões, competências
-js/extracao.js  recibo/DARF
-js/dados.js     demonstração e gravação local
-js/app.js       telas
+js/util.js          CNPJ, datas, dinheiro
+js/regras.js        prazos, permissões, competências
+js/extracao.js      recibo/DARF
+js/dados.js         demonstração e gravação local
+js/app.js           telas
+scripts/build-painel.py  junta CSS+JS no HTML único
 ```
 
 ## Incorporação
 
 ```html
-<iframe src="index.html" style="width:100%;height:100%;border:0"></iframe>
+<iframe src="GestorFiscal.html" style="width:100%;height:100%;border:0"></iframe>
 ```
 
 ## Riscos

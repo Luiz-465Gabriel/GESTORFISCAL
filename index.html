@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GestorFiscal</title>
+  <title>GestorFiscal — arquivo único</title>
   <style>
 :root {
   --ink: #0b1f24;
@@ -23,11 +23,13 @@
 
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
+html { background: #0b1f24; }
 body {
   font-family: "Segoe UI", Tahoma, sans-serif;
-  background: var(--paper);
+  background: #0b1f24;
   color: var(--ink);
 }
+[hidden] { display: none !important; }
 
 .login {
   min-height: 100%;
@@ -50,6 +52,8 @@ body {
   display: grid;
   grid-template-columns: 250px 1fr;
   min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
 }
 .side {
   background: var(--ink);
@@ -137,26 +141,27 @@ pre.extract { background: var(--paper-2); padding: 12px; border-radius: 10px; ma
 @media (max-width: 640px) {
   .g-4, .g-3, .g-2, .filters, .row { grid-template-columns: 1fr; }
 }
-
   </style>
 </head>
-<body>
-  <section id="login" class="login">
-    <div class="login-card">
-      <p class="eyebrow">Escritório contábil</p>
-      <h1>GestorFiscal</h1>
-      <p class="muted">Painel de obrigações acessórias, recibos e DARFs. Abre no navegador, sem instalar nada.</p>
+<body style="margin:0;min-height:100vh;background:#0b1f24;color:#0b1f24;font-family:'Segoe UI',Tahoma,sans-serif">
+  <!-- GESTORFISCAL-ARQUIVO-UNICO-20260819 fundo da tela de login deve ser azul-escuro -->
+  <section id="login" class="login" style="min-height:100vh;display:grid;place-items:center;background:#0b1f24;padding:24px">
+    <div class="login-card" style="width:min(420px,100%);max-width:420px;background:#fbf8f3;border-radius:18px;padding:32px;box-shadow:0 16px 40px rgba(0,0,0,.28);border-top:6px solid #c4a35a">
+      <p class="eyebrow" style="color:#c4a35a;letter-spacing:.18em;text-transform:uppercase;font-size:12px;margin:0">Escritório contábil</p>
+      <h1 style="margin:8px 0 0;font-family:Georgia,serif;color:#0b1f24;font-size:32px">GestorFiscal</h1>
+      <p class="muted" style="color:#5c6b70;font-size:14px;line-height:1.45">Painel de obrigações acessórias, recibos e DARFs. Abre no navegador, sem instalar nada.</p>
       <form id="formLogin" style="margin-top:20px">
-        <label><span>E-mail</span><input id="email" type="email" autocomplete="username" required></label>
-        <label><span>Senha</span><input id="password" type="password" autocomplete="current-password" required></label>
-        <p id="loginError" class="flash err hidden"></p>
-        <button class="btn" type="submit" style="width:100%">Entrar</button>
+        <label style="display:block;margin-bottom:10px;font-size:13px"><span style="display:block;margin-bottom:4px;color:#1a4450">E-mail</span><input id="email" type="email" autocomplete="username" required style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #e6dfd4;border-radius:10px;font:inherit"></label>
+        <label style="display:block;margin-bottom:10px;font-size:13px"><span style="display:block;margin-bottom:4px;color:#1a4450">Senha</span><input id="password" type="password" autocomplete="current-password" required style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #e6dfd4;border-radius:10px;font:inherit"></label>
+        <p id="loginError" class="flash err hidden" hidden></p>
+        <button class="btn" type="submit" style="width:100%;max-width:100%;box-sizing:border-box;border:0;border-radius:10px;padding:12px 14px;background:#0b1f24;color:#fff;cursor:pointer;font:inherit">Entrar</button>
       </form>
-      <p class="muted" style="margin-top:16px">Demonstração: admin@gestorfiscal.local / Demo@123</p>
+      <p class="muted" style="margin-top:16px;color:#5c6b70;font-size:13px">Demonstração: admin@gestorfiscal.local / Demo@123</p>
+      <p style="margin:12px 0 0;color:#c4a35a;font-size:11px;letter-spacing:.04em">Arquivo único · 19/08/2026 · fundo azul-escuro</p>
     </div>
   </section>
 
-  <section id="app" class="app hidden">
+  <section id="app" class="app hidden" hidden style="display:none">
     <aside class="side">
       <div class="brand">
         <div class="logo">GF</div>
@@ -331,7 +336,6 @@ GF.statusDarf = {
   CANCELADA: "Cancelada",
   EXIGE_CONFERENCIA: "Exige conferência",
 };
-
 window.GF = window.GF || {};
 
 GF.can = function (role, action) {
@@ -412,7 +416,6 @@ GF.shouldAutoClassify = function (input) {
     Boolean(input.companyId && input.obligationId && input.deliveryId) &&
     !input.divergence;
 };
-
 window.GF = window.GF || {};
 
 GF.findCnpj = function (text) {
@@ -487,7 +490,6 @@ GF.sha256 = async function (buffer) {
   var hash = await crypto.subtle.digest("SHA-256", buffer);
   return Array.from(new Uint8Array(hash)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
 };
-
 window.GF = window.GF || {};
 
 GF.KEY = "gestorfiscal-painel-v1";
@@ -822,7 +824,6 @@ GF.associate = function (db, doc, extraction, user) {
   db.alerts.unshift({ id: GF.uid(), title: "Documento em conferência", message: reasons[0] || "Recibo aguardando classificação." });
   return "Enviado para Pendências de classificação.";
 };
-
 window.GF = window.GF || {};
 
 GF.state = {
@@ -901,14 +902,28 @@ function nav() {
   }).join("");
 }
 
+function hideEl(el) {
+  el.classList.add("hidden");
+  el.setAttribute("hidden", "");
+  el.style.display = "none";
+}
+
+function showEl(el, display) {
+  el.classList.remove("hidden");
+  el.removeAttribute("hidden");
+  el.style.display = display;
+}
+
 function renderLogin() {
-  $("app").classList.add("hidden");
-  $("login").classList.remove("hidden");
+  hideEl($("app"));
+  showEl($("login"), "grid");
+  document.body.style.background = "#0b1f24";
 }
 
 function renderShell() {
-  $("login").classList.add("hidden");
-  $("app").classList.remove("hidden");
+  hideEl($("login"));
+  showEl($("app"), "grid");
+  document.body.style.background = "#fbf8f3";
   $("officeName").textContent = GF.state.db.office.name;
   $("userName").textContent = GF.state.user.name;
   $("userRole").textContent = GF.roleLabel[GF.state.user.role];
@@ -1445,6 +1460,8 @@ GF.start = function () {
     if (!user) {
       $("loginError").textContent = "E-mail ou senha inválidos.";
       $("loginError").classList.remove("hidden");
+      $("loginError").removeAttribute("hidden");
+      $("loginError").style.display = "block";
       return;
     }
     GF.state.user = user;
@@ -1465,7 +1482,6 @@ GF.start = function () {
 };
 
 document.addEventListener("DOMContentLoaded", GF.start);
-
   </script>
 </body>
 </html>
