@@ -91,13 +91,13 @@ function showEl(el, display) {
 function renderLogin() {
   hideEl($("app"));
   showEl($("login"), "grid");
-  document.body.style.background = "#0b1f24";
+  document.body.style.background = "#f4f4f5";
 }
 
 function renderShell() {
   hideEl($("login"));
   showEl($("app"), "grid");
-  document.body.style.background = "#fbf8f3";
+  document.body.style.background = "#fafafa";
   $("officeName").textContent = GF.state.db.office.name;
   $("userName").textContent = GF.state.user.name;
   $("userRole").textContent = GF.roleLabel[GF.state.user.role];
@@ -145,12 +145,12 @@ function viewPainel() {
     var dt = GF.fromDateKey(d.adjustedDue);
     return dt <= today;
   }).slice(0, 8).map(function (d) {
-    return "<div style=\"display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f0ebe3\"><div><b>" +
+    return "<div style=\"display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #ececec\"><div><b>" +
       GF.esc(obligationAcronym(d.obligationId)) + "</b> · " + GF.esc(companyName(d.companyId)) +
       "<div class=\"muted\">Vencimento " + GF.esc(GF.formatBrDate(GF.fromDateKey(d.adjustedDue))) + "</div></div>" + pillEntrega(d.status) + "</div>";
   }).join("") || "<p class=\"muted\">Nada vencido ou vencendo hoje.</p>";
   var alerts = GF.state.db.alerts.slice(0, 6).map(function (a) {
-    return "<div style=\"padding:8px 0;border-bottom:1px solid #f0ebe3\"><b>" + GF.esc(a.title) + "</b><div class=\"muted\">" + GF.esc(a.message) + "</div></div>";
+    return "<div style=\"padding:8px 0;border-bottom:1px solid #ececec\"><b>" + GF.esc(a.title) + "</b><div class=\"muted\">" + GF.esc(a.message) + "</div></div>";
   }).join("");
   return header("Painel", "Situação das obrigações e DARFs. Cores acompanham o texto da situação.") +
     '<div class="grid g-4">' +

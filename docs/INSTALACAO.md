@@ -7,7 +7,7 @@ Não instale Docker, Node nem extensões. O sistema é uma página.
 1. Apague qualquer `index.html` antigo na pasta Downloads.
 2. Baixe `GestorFiscal.html` pelo Raw da branch (não copie o texto do GitHub).
 3. Dê dois cliques nesse arquivo.
-4. O fundo do login deve ser azul-escuro, com cartão creme e faixa dourada. Login: `admin@gestorfiscal.local` / `Demo@123`.
+4. O fundo do login deve ser cinza claro, com cartão branco e botão preto. Login: `admin@gestorfiscal.local` / `Demo@123`.
 
 ## Encaixar no painel que você já tem
 

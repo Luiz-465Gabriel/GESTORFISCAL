@@ -6,28 +6,31 @@
   <title>GestorFiscal — arquivo único</title>
   <style>
 :root {
-  --ink: #0b1f24;
-  --ink-800: #1a4450;
-  --ink-700: #2a5a68;
-  --brass: #c4a35a;
-  --paper: #fbf8f3;
-  --paper-2: #f3eee6;
-  --line: #e6dfd4;
-  --white: #fff;
-  --ok: #027a48;
-  --warn: #b54708;
-  --bad: #b42318;
-  --muted: #5c6b70;
-  --shadow: 0 1px 2px rgba(11, 31, 36, 0.06), 0 8px 24px rgba(11, 31, 36, 0.06);
+  --ink: #111111;
+  --ink-800: #3f3f46;
+  --ink-700: #52525b;
+  --accent: #111111;
+  --paper: #fafafa;
+  --paper-2: #f4f4f5;
+  --line: #ececec;
+  --white: #ffffff;
+  --ok: #15803d;
+  --warn: #c2410c;
+  --bad: #b91c1c;
+  --muted: #737373;
+  --radius: 8px;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
-html { background: #0b1f24; }
-body {
-  font-family: "Segoe UI", Tahoma, sans-serif;
-  background: #0b1f24;
+html, body {
+  font-family: var(--font);
+  background: var(--paper-2);
   color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
 }
 [hidden] { display: none !important; }
 
@@ -35,129 +38,191 @@ body {
   min-height: 100%;
   display: grid;
   place-items: center;
-  background: var(--ink);
+  background: var(--paper-2);
   padding: 24px;
 }
 .login-card {
-  width: min(420px, 100%);
-  background: var(--paper);
-  border-radius: 18px;
-  padding: 32px;
-  box-shadow: var(--shadow);
+  width: min(400px, 100%);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 36px 32px;
 }
-.login-card h1 { margin: 8px 0 0; font-family: Georgia, serif; }
-.eyebrow { color: var(--brass); letter-spacing: .18em; text-transform: uppercase; font-size: 12px; }
+.login-card h1 {
+  margin: 6px 0 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.eyebrow {
+  color: var(--muted);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 500;
+}
 
 .app {
   display: grid;
-  grid-template-columns: 250px 1fr;
+  grid-template-columns: 228px 1fr;
   min-height: 100%;
   background: var(--paper);
   color: var(--ink);
 }
 .side {
-  background: var(--ink);
-  color: var(--paper);
-  padding: 18px 12px;
+  background: var(--white);
+  color: var(--ink);
+  padding: 20px 12px;
+  border-right: 1px solid var(--line);
 }
-.brand { display: flex; gap: 10px; align-items: center; padding: 8px 10px 18px; border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 12px; }
+.brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 4px 8px 16px;
+  margin-bottom: 8px;
+}
+.brand strong { font-size: 13px; font-weight: 600; letter-spacing: -0.02em; }
 .logo {
-  width: 40px; height: 40px; border-radius: 10px; background: var(--brass); color: var(--ink);
-  display: grid; place-items: center; font-weight: 700;
+  width: 28px; height: 28px; border-radius: 6px;
+  background: var(--ink); color: #fff;
+  display: grid; place-items: center;
+  font-size: 11px; font-weight: 600; letter-spacing: -0.04em;
 }
 .side a {
   display: flex; justify-content: space-between; align-items: center;
-  color: rgba(255,255,255,.78); text-decoration: none; padding: 9px 12px; border-radius: 10px; font-size: 14px;
+  color: var(--ink-700); text-decoration: none;
+  padding: 8px 10px; border-radius: 6px; font-size: 13px;
 }
-.side a:hover, .side a.active { background: rgba(255,255,255,.1); color: #fff; }
-.badge-count { background: var(--brass); color: var(--ink); border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 700; }
+.side a:hover { background: var(--paper-2); color: var(--ink); }
+.side a.active { background: var(--paper-2); color: var(--ink); font-weight: 600; }
+.badge-count {
+  background: var(--ink); color: #fff;
+  border-radius: 999px; padding: 0 7px; font-size: 10px; font-weight: 600;
+}
 .main { display: flex; flex-direction: column; min-width: 0; }
 .top {
-  background: var(--white); border-bottom: 1px solid var(--line);
-  display: flex; justify-content: space-between; align-items: center; padding: 12px 24px;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 28px;
 }
-.content { padding: 24px; }
-h1.page { font-family: Georgia, serif; font-size: 30px; margin: 0 0 6px; }
-.sub { color: var(--muted); margin: 0 0 20px; max-width: 720px; }
+.content { padding: 28px 32px 40px; }
+h1.page {
+  font-size: 22px; font-weight: 600; margin: 0 0 4px;
+  letter-spacing: -0.03em;
+}
+h3 {
+  font-size: 13px; font-weight: 600; margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+.sub { color: var(--muted); margin: 0 0 22px; max-width: 640px; font-size: 13px; }
 
-.grid { display: grid; gap: 14px; }
+.grid { display: grid; gap: 12px; }
 .g-4 { grid-template-columns: repeat(4, 1fr); }
 .g-3 { grid-template-columns: repeat(3, 1fr); }
 .g-2 { grid-template-columns: repeat(2, 1fr); }
-.card { background: var(--white); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
-.metric { font-family: Georgia, serif; font-size: 36px; margin: 8px 0 0; }
-.muted { color: var(--muted); font-size: 13px; }
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.metric {
+  font-size: 28px; font-weight: 600; margin: 6px 0 0;
+  letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
+}
+.muted { color: var(--muted); font-size: 12px; }
 
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th { text-align: left; color: var(--muted); font-weight: 600; padding: 8px 6px; border-bottom: 1px solid var(--line); }
-td { padding: 10px 6px; border-bottom: 1px solid #f0ebe3; vertical-align: top; }
+a { color: var(--ink); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  text-align: left; color: var(--muted); font-weight: 500;
+  padding: 8px 6px; border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+td { padding: 10px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
 .tabular { font-variant-numeric: tabular-nums; }
 
 input, select, textarea, button { font: inherit; }
 input, select, textarea {
-  width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: #fff;
+  width: 100%; border: 1px solid #e5e5e5; border-radius: 6px;
+  padding: 8px 10px; background: #fff; color: var(--ink);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: #111; box-shadow: 0 0 0 1px #111;
 }
 label { display: block; font-size: 13px; margin-bottom: 10px; }
-label > span { display: block; margin-bottom: 4px; color: var(--ink-800); }
+label > span { display: block; margin-bottom: 4px; color: var(--ink-800); font-size: 12px; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-.btn {
-  border: 0; border-radius: 10px; padding: 9px 14px; cursor: pointer; background: var(--ink); color: #fff;
+.btn, a.btn {
+  border: 0; border-radius: 6px; padding: 8px 12px; cursor: pointer;
+  background: var(--ink); color: #fff; font-size: 13px; font-weight: 500;
+  display: inline-flex; align-items: center; text-decoration: none;
 }
 .btn.sec { background: #fff; color: var(--ink); border: 1px solid var(--line); }
-.btn.danger { background: #fff; color: var(--bad); border: 1px solid #f0c2c2; }
-.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.danger { background: #fff; color: var(--bad); border: 1px solid #fecaca; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
 
-.flash { padding: 10px 12px; border-radius: 10px; margin-bottom: 14px; font-size: 14px; }
-.flash.ok { background: #e8f6ee; color: var(--ok); }
-.flash.err { background: #fdecec; color: var(--bad); }
+.flash { padding: 10px 12px; border-radius: 6px; margin-bottom: 14px; font-size: 13px; }
+.flash.ok { background: #f0fdf4; color: var(--ok); }
+.flash.err { background: #fef2f2; color: var(--bad); }
 
 .pill {
   display: inline-flex; align-items: center; gap: 6px;
-  border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700;
+  border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 500;
 }
-.s-nao { background: #eef2f4; }
-.s-andamento { background: #e6f3fb; }
-.s-revisao { background: #fff4e5; }
-.s-pronta { background: #ece9ff; }
-.s-ok { background: #e8f6ee; }
-.s-atraso { background: #ffedd5; }
-.s-off { background: #f1f1f1; color: #555; }
-.s-bad { background: #fdecec; }
+.s-nao { background: #f4f4f5; color: #52525b; }
+.s-andamento { background: #eff6ff; color: #1d4ed8; }
+.s-revisao { background: #fff7ed; color: #c2410c; }
+.s-pronta { background: #f5f3ff; color: #6d28d9; }
+.s-ok { background: #f0fdf4; color: #15803d; }
+.s-atraso { background: #fff7ed; color: #9a3412; }
+.s-off { background: #f5f5f5; color: #737373; }
+.s-bad { background: #fef2f2; color: #b91c1c; }
 
 .filters { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 14px; }
-pre.extract { background: var(--paper-2); padding: 12px; border-radius: 10px; max-height: 180px; overflow: auto; font-size: 12px; }
+pre.extract {
+  background: var(--paper-2); padding: 12px; border-radius: 6px;
+  max-height: 180px; overflow: auto; font-size: 12px; border: 1px solid var(--line);
+}
 
-.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; font-size: 12px; }
-.cal-day { background: var(--paper-2); min-height: 88px; border-radius: 10px; padding: 8px; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; font-size: 12px; }
+.cal-day {
+  background: var(--white); min-height: 84px; border-radius: 6px;
+  padding: 8px; border: 1px solid var(--line);
+}
 .hidden { display: none !important; }
 
 @media (max-width: 960px) {
   .app { grid-template-columns: 1fr; }
-  .side { display: flex; gap: 8px; overflow: auto; }
+  .side { display: flex; gap: 8px; overflow: auto; border-right: 0; border-bottom: 1px solid var(--line); }
   .g-4, .g-3, .g-2, .filters, .row { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
   .g-4, .g-3, .g-2, .filters, .row { grid-template-columns: 1fr; }
+  .content { padding: 20px 16px 32px; }
 }
   </style>
 </head>
-<body style="margin:0;min-height:100vh;background:#0b1f24;color:#0b1f24;font-family:'Segoe UI',Tahoma,sans-serif">
-  <!-- GESTORFISCAL-ARQUIVO-UNICO-20260819 fundo da tela de login deve ser azul-escuro -->
-  <section id="login" class="login" style="min-height:100vh;display:grid;place-items:center;background:#0b1f24;padding:24px">
-    <div class="login-card" style="width:min(420px,100%);max-width:420px;background:#fbf8f3;border-radius:18px;padding:32px;box-shadow:0 16px 40px rgba(0,0,0,.28);border-top:6px solid #c4a35a">
-      <p class="eyebrow" style="color:#c4a35a;letter-spacing:.18em;text-transform:uppercase;font-size:12px;margin:0">Escritório contábil</p>
-      <h1 style="margin:8px 0 0;font-family:Georgia,serif;color:#0b1f24;font-size:32px">GestorFiscal</h1>
-      <p class="muted" style="color:#5c6b70;font-size:14px;line-height:1.45">Painel de obrigações acessórias, recibos e DARFs. Abre no navegador, sem instalar nada.</p>
-      <form id="formLogin" style="margin-top:20px">
-        <label style="display:block;margin-bottom:10px;font-size:13px"><span style="display:block;margin-bottom:4px;color:#1a4450">E-mail</span><input id="email" type="email" autocomplete="username" required style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #e6dfd4;border-radius:10px;font:inherit"></label>
-        <label style="display:block;margin-bottom:10px;font-size:13px"><span style="display:block;margin-bottom:4px;color:#1a4450">Senha</span><input id="password" type="password" autocomplete="current-password" required style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #e6dfd4;border-radius:10px;font:inherit"></label>
+<body style="margin:0;min-height:100vh;background:#f4f4f5;color:#111;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <!-- GESTORFISCAL-MINIMAL-20260819 fundo cinza claro, cartão branco, sem dourado -->
+  <section id="login" class="login" style="min-height:100vh;display:grid;place-items:center;background:#f4f4f5;padding:24px">
+    <div class="login-card" style="width:min(400px,100%);max-width:400px;background:#fff;border:1px solid #ececec;border-radius:12px;padding:36px 32px">
+      <p class="eyebrow" style="color:#737373;letter-spacing:.14em;text-transform:uppercase;font-size:11px;margin:0;font-weight:500">Escritório contábil</p>
+      <h1 style="margin:6px 0 0;font-family:inherit;color:#111;font-size:24px;font-weight:600;letter-spacing:-0.03em">GestorFiscal</h1>
+      <p class="muted" style="color:#737373;font-size:13px;line-height:1.5">Painel de obrigações acessórias, recibos e DARFs. Abre no navegador, sem instalar nada.</p>
+      <form id="formLogin" style="margin-top:24px">
+        <label style="display:block;margin-bottom:12px;font-size:13px"><span style="display:block;margin-bottom:6px;color:#3f3f46;font-size:12px">E-mail</span><input id="email" type="email" autocomplete="username" required style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #e5e5e5;border-radius:6px;font:inherit;background:#fff"></label>
+        <label style="display:block;margin-bottom:12px;font-size:13px"><span style="display:block;margin-bottom:6px;color:#3f3f46;font-size:12px">Senha</span><input id="password" type="password" autocomplete="current-password" required style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #e5e5e5;border-radius:6px;font:inherit;background:#fff"></label>
         <p id="loginError" class="flash err hidden" hidden></p>
-        <button class="btn" type="submit" style="width:100%;max-width:100%;box-sizing:border-box;border:0;border-radius:10px;padding:12px 14px;background:#0b1f24;color:#fff;cursor:pointer;font:inherit">Entrar</button>
+        <button class="btn" type="submit" style="width:100%;max-width:100%;box-sizing:border-box;border:0;border-radius:6px;padding:10px 14px;background:#111;color:#fff;cursor:pointer;font:inherit;font-weight:500">Entrar</button>
       </form>
-      <p class="muted" style="margin-top:16px;color:#5c6b70;font-size:13px">Demonstração: admin@gestorfiscal.local / Demo@123</p>
-      <p style="margin:12px 0 0;color:#c4a35a;font-size:11px;letter-spacing:.04em">Arquivo único · 19/08/2026 · fundo azul-escuro</p>
+      <p class="muted" style="margin-top:16px;color:#737373;font-size:12px">Demonstração: admin@gestorfiscal.local / Demo@123</p>
+      <p style="margin:12px 0 0;color:#a3a3a3;font-size:11px">Arquivo único · visual minimalista · 19/08/2026</p>
     </div>
   </section>
 
@@ -167,7 +232,7 @@ pre.extract { background: var(--paper-2); padding: 12px; border-radius: 10px; ma
         <div class="logo">GF</div>
         <div>
           <strong>GestorFiscal</strong>
-          <div class="muted" id="officeName" style="color:rgba(255,255,255,.7)"></div>
+          <div class="muted" id="officeName"></div>
         </div>
       </div>
       <nav id="sideNav"></nav>
@@ -917,13 +982,13 @@ function showEl(el, display) {
 function renderLogin() {
   hideEl($("app"));
   showEl($("login"), "grid");
-  document.body.style.background = "#0b1f24";
+  document.body.style.background = "#f4f4f5";
 }
 
 function renderShell() {
   hideEl($("login"));
   showEl($("app"), "grid");
-  document.body.style.background = "#fbf8f3";
+  document.body.style.background = "#fafafa";
   $("officeName").textContent = GF.state.db.office.name;
   $("userName").textContent = GF.state.user.name;
   $("userRole").textContent = GF.roleLabel[GF.state.user.role];
@@ -971,12 +1036,12 @@ function viewPainel() {
     var dt = GF.fromDateKey(d.adjustedDue);
     return dt <= today;
   }).slice(0, 8).map(function (d) {
-    return "<div style=\"display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f0ebe3\"><div><b>" +
+    return "<div style=\"display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #ececec\"><div><b>" +
       GF.esc(obligationAcronym(d.obligationId)) + "</b> · " + GF.esc(companyName(d.companyId)) +
       "<div class=\"muted\">Vencimento " + GF.esc(GF.formatBrDate(GF.fromDateKey(d.adjustedDue))) + "</div></div>" + pillEntrega(d.status) + "</div>";
   }).join("") || "<p class=\"muted\">Nada vencido ou vencendo hoje.</p>";
   var alerts = GF.state.db.alerts.slice(0, 6).map(function (a) {
-    return "<div style=\"padding:8px 0;border-bottom:1px solid #f0ebe3\"><b>" + GF.esc(a.title) + "</b><div class=\"muted\">" + GF.esc(a.message) + "</div></div>";
+    return "<div style=\"padding:8px 0;border-bottom:1px solid #ececec\"><b>" + GF.esc(a.title) + "</b><div class=\"muted\">" + GF.esc(a.message) + "</div></div>";
   }).join("");
   return header("Painel", "Situação das obrigações e DARFs. Cores acompanham o texto da situação.") +
     '<div class="grid g-4">' +

@@ -13,7 +13,7 @@ A captura com letra Times, botão cinza largo e o menu **GF / Sair** embaixo do 
 
    No Chrome: clique com o botão direito no link → **Salvar link como…** → mantenha o nome `GestorFiscal.html`.
 3. Dê dois cliques em `GestorFiscal.html`.
-4. **Confira:** o fundo da tela inteira é azul-escuro, o cartão de login é creme com faixa dourada em cima, e aparece a linha *Arquivo único · 19/08/2026*. Se ainda for branco com Times, você abriu o arquivo velho.
+4. **Confira:** o fundo é cinza claro, o cartão de login é branco (sem faixa dourada, sem azul-escuro) e aparece a linha *visual minimalista*. Se ainda for Times, creme/dourado ou azul-escuro, você abriu o arquivo velho.
 5. Entre com `admin@gestorfiscal.local` / `Demo@123`.
 
 Não copie o código da página do GitHub. Use **Raw → Salvar como**.

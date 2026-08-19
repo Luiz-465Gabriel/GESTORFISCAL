@@ -20,21 +20,21 @@ TEMPLATE = """<!DOCTYPE html>
 {css}
   </style>
 </head>
-<body style="margin:0;min-height:100vh;background:#0b1f24;color:#0b1f24;font-family:'Segoe UI',Tahoma,sans-serif">
-  <!-- GESTORFISCAL-ARQUIVO-UNICO-20260819 fundo da tela de login deve ser azul-escuro -->
-  <section id="login" class="login" style="min-height:100vh;display:grid;place-items:center;background:#0b1f24;padding:24px">
-    <div class="login-card" style="width:min(420px,100%);max-width:420px;background:#fbf8f3;border-radius:18px;padding:32px;box-shadow:0 16px 40px rgba(0,0,0,.28);border-top:6px solid #c4a35a">
-      <p class="eyebrow" style="color:#c4a35a;letter-spacing:.18em;text-transform:uppercase;font-size:12px;margin:0">Escritório contábil</p>
-      <h1 style="margin:8px 0 0;font-family:Georgia,serif;color:#0b1f24;font-size:32px">GestorFiscal</h1>
-      <p class="muted" style="color:#5c6b70;font-size:14px;line-height:1.45">Painel de obrigações acessórias, recibos e DARFs. Abre no navegador, sem instalar nada.</p>
-      <form id="formLogin" style="margin-top:20px">
-        <label style="display:block;margin-bottom:10px;font-size:13px"><span style="display:block;margin-bottom:4px;color:#1a4450">E-mail</span><input id="email" type="email" autocomplete="username" required style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #e6dfd4;border-radius:10px;font:inherit"></label>
-        <label style="display:block;margin-bottom:10px;font-size:13px"><span style="display:block;margin-bottom:4px;color:#1a4450">Senha</span><input id="password" type="password" autocomplete="current-password" required style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #e6dfd4;border-radius:10px;font:inherit"></label>
+<body style="margin:0;min-height:100vh;background:#f4f4f5;color:#111;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <!-- GESTORFISCAL-MINIMAL-20260819 fundo cinza claro, cartão branco, sem dourado -->
+  <section id="login" class="login" style="min-height:100vh;display:grid;place-items:center;background:#f4f4f5;padding:24px">
+    <div class="login-card" style="width:min(400px,100%);max-width:400px;background:#fff;border:1px solid #ececec;border-radius:12px;padding:36px 32px">
+      <p class="eyebrow" style="color:#737373;letter-spacing:.14em;text-transform:uppercase;font-size:11px;margin:0;font-weight:500">Escritório contábil</p>
+      <h1 style="margin:6px 0 0;font-family:inherit;color:#111;font-size:24px;font-weight:600;letter-spacing:-0.03em">GestorFiscal</h1>
+      <p class="muted" style="color:#737373;font-size:13px;line-height:1.5">Painel de obrigações acessórias, recibos e DARFs. Abre no navegador, sem instalar nada.</p>
+      <form id="formLogin" style="margin-top:24px">
+        <label style="display:block;margin-bottom:12px;font-size:13px"><span style="display:block;margin-bottom:6px;color:#3f3f46;font-size:12px">E-mail</span><input id="email" type="email" autocomplete="username" required style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #e5e5e5;border-radius:6px;font:inherit;background:#fff"></label>
+        <label style="display:block;margin-bottom:12px;font-size:13px"><span style="display:block;margin-bottom:6px;color:#3f3f46;font-size:12px">Senha</span><input id="password" type="password" autocomplete="current-password" required style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #e5e5e5;border-radius:6px;font:inherit;background:#fff"></label>
         <p id="loginError" class="flash err hidden" hidden></p>
-        <button class="btn" type="submit" style="width:100%;max-width:100%;box-sizing:border-box;border:0;border-radius:10px;padding:12px 14px;background:#0b1f24;color:#fff;cursor:pointer;font:inherit">Entrar</button>
+        <button class="btn" type="submit" style="width:100%;max-width:100%;box-sizing:border-box;border:0;border-radius:6px;padding:10px 14px;background:#111;color:#fff;cursor:pointer;font:inherit;font-weight:500">Entrar</button>
       </form>
-      <p class="muted" style="margin-top:16px;color:#5c6b70;font-size:13px">Demonstração: admin@gestorfiscal.local / Demo@123</p>
-      <p style="margin:12px 0 0;color:#c4a35a;font-size:11px;letter-spacing:.04em">Arquivo único · 19/08/2026 · fundo azul-escuro</p>
+      <p class="muted" style="margin-top:16px;color:#737373;font-size:12px">Demonstração: admin@gestorfiscal.local / Demo@123</p>
+      <p style="margin:12px 0 0;color:#a3a3a3;font-size:11px">Arquivo único · visual minimalista · 19/08/2026</p>
     </div>
   </section>
 
@@ -44,7 +44,7 @@ TEMPLATE = """<!DOCTYPE html>
         <div class="logo">GF</div>
         <div>
           <strong>GestorFiscal</strong>
-          <div class="muted" id="officeName" style="color:rgba(255,255,255,.7)"></div>
+          <div class="muted" id="officeName"></div>
         </div>
       </div>
       <nav id="sideNav"></nav>
