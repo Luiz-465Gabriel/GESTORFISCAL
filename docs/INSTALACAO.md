@@ -10,7 +10,7 @@ Não instale Docker, Node nem extensões. O sistema é uma página.
 
 ## Encaixar no painel que você já tem
 
-Copie `index.html`, `css` e `js` para a pasta do seu painel. No HTML atual, acrescente:
+Copie o arquivo único `index.html` para o seu sistema. No HTML atual, acrescente:
 
 ```html
 <iframe src="index.html" style="width:100%;height:90vh;border:0"></iframe>
